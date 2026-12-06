@@ -37,3 +37,9 @@ Quando ele mandar um link de vídeo/canal e disser para colocar em **IA → Cana
   corrompe acento). Use Node com `fs.writeFileSync(..., "utf8")`.
 - Formato do `dados.json` segue o `json.dumps` do Python: `{"chave": "valor", ...}` com `", "` e `": "`.
 - Para excluir uma linha da tabela, casar o `<tr data-busca="...">...</tr>` inteiro.
+
+## Visual de dashboard (preto)
+
+- `assets/dash.css` + `assets/dash.js` dão o visual em todas as páginas (menu lateral, trilha, números na inicial). Não mudam link nenhum.
+- `assets/mapa.js` é o menu lateral, gerado a partir dos cartões das páginas.
+- Criou pasta nova ou mudou contador: rode `node _gerar/dashboard.mjs` (refaz o menu e liga o visual nas páginas novas; nas que já têm, não mexe).
