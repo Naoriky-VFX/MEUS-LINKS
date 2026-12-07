@@ -66,7 +66,7 @@ window.MAPA = [
  {
   "nome": "Tutos-Design-Produto-Padrõe-Code",
   "href": "design/index.html",
-  "num": "25 links · 4 pastas",
+  "num": "31 links · 5 pastas",
   "itens": [
    {
     "nome": "Padrões de interface",
@@ -87,6 +87,11 @@ window.MAPA = [
     "nome": "Arquitetura & produto",
     "href": "design/arquitetura/index.html",
     "num": "4 links"
+   },
+   {
+    "nome": "Inspiração & templates",
+    "href": "design/inspiracao/index.html",
+    "num": "6 links"
    }
   ]
  },
@@ -161,7 +166,7 @@ window.MAPA = [
  {
   "nome": "Windows & software",
   "href": "software/index.html",
-  "num": "25 links",
+  "num": "26 links",
   "itens": []
  },
  {
@@ -171,4 +176,4 @@ window.MAPA = [
   "itens": []
  }
 ];
-window.MAPA_TOTAL = 351;
+window.MAPA_TOTAL = 358;

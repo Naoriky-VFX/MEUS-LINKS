@@ -16,6 +16,10 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
 - **Tutos-Design · Front-end & código**: `ColorlibHQ/velora-ui` (estava aberta pelo tradutor do Google).
 - Já estavam no site: d4data, warp-companion, vscode-theme, hotmart-course-downloader, RecompStore,
   diablo4-build-calc e DiabloIV.Helper. `topics/saas-admin` é página de tópico, não projeto: ficou de fora.
+- **Pasta nova: Tutos-Design · Inspiração & templates** (`design/inspiracao`): Dribbble, Dribbble (busca
+  "AI dashboard dark"), Behance, Behance (busca "AI dashboard dark UI"), Awwwards (sites escuros) e Wix (templates).
+  O Awwwards bloqueia print automático (403): ficou "sem print".
+- **Windows & software**: vscodethemes.com (galeria de temas do VS Code), junto do `dinbtechit/vscode-theme`.
 - Prints = card do GitHub (`img/<dono>__<repo>.png`). Contadores conferidos, rodapés com 07/12/2026.
 
 ---
