@@ -4,6 +4,22 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
 
 ---
 
+## 07/12/2026 — abas do GitHub abertas no Firefox
+
+### O que mudou
+
+- **Ports & mods de jogos** (Xbox Series para PC): `larpcity/larp` (motor LARP/CNF, com o vídeo
+  "ATUALIZAÇÃO 1.2.0 DO CNF / LARP" do NionxDiscordando), `iceboerg00/larp-amd` (fork comunitário) e
+  `baianoleek/Acontese-Nvidia` (launcher em português pro GTA VI).
+- **Ports & mods de jogos** (Diablo IV): `Chrix1848/bild-bruecke` e `Naoriky-VFX/horadrins-builds`.
+- **Windows & software**: `OpenSelena/libreget`.
+- **Tutos-Design · Front-end & código**: `ColorlibHQ/velora-ui` (estava aberta pelo tradutor do Google).
+- Já estavam no site: d4data, warp-companion, vscode-theme, hotmart-course-downloader, RecompStore,
+  diablo4-build-calc e DiabloIV.Helper. `topics/saas-admin` é página de tópico, não projeto: ficou de fora.
+- Prints = card do GitHub (`img/<dono>__<repo>.png`). Contadores conferidos, rodapés com 07/12/2026.
+
+---
+
 ## 23/11/2026 — Leonida (GTA VI no PC)
 
 ### O que mudou
