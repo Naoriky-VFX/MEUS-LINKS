@@ -20,6 +20,8 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
   "AI dashboard dark"), Behance, Behance (busca "AI dashboard dark UI"), Awwwards (sites escuros) e Wix (templates).
   O Awwwards bloqueia print automático (403): ficou "sem print".
 - **Windows & software**: vscodethemes.com (galeria de temas do VS Code), junto do `dinbtechit/vscode-theme`.
+- **Pasta nova: Tutos-Design · Imagens, vídeos & 3D** (`design/midia`): Tripo AI (3D por IA + galeria grátis) e Pixabay.
+- **Ports & mods**: servidor de modding do Gimzzy no Fluxer (#build-release; precisa de login, print é a tela de entrada).
 - Prints = card do GitHub (`img/<dono>__<repo>.png`). Contadores conferidos, rodapés com 07/12/2026.
 
 ---

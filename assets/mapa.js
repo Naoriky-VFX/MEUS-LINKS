@@ -66,7 +66,7 @@ window.MAPA = [
  {
   "nome": "Tutos-Design-Produto-Padrõe-Code",
   "href": "design/index.html",
-  "num": "31 links · 5 pastas",
+  "num": "33 links · 6 pastas",
   "itens": [
    {
     "nome": "Padrões de interface",
@@ -92,6 +92,11 @@ window.MAPA = [
     "nome": "Inspiração & templates",
     "href": "design/inspiracao/index.html",
     "num": "6 links"
+   },
+   {
+    "nome": "Imagens, vídeos & 3D",
+    "href": "design/midia/index.html",
+    "num": "2 links"
    }
   ]
  },
@@ -160,7 +165,7 @@ window.MAPA = [
  {
   "nome": "Ports & mods de jogos",
   "href": "ports/index.html",
-  "num": "24 links",
+  "num": "25 links",
   "itens": []
  },
  {
@@ -176,4 +181,4 @@ window.MAPA = [
   "itens": []
  }
 ];
-window.MAPA_TOTAL = 358;
+window.MAPA_TOTAL = 361;
