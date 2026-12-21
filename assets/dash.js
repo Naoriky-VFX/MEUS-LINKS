@@ -520,13 +520,21 @@
   }
 
   // =========================================================================
-  // SPOTLIGHT COMMAND PALETTE (CTRL+K) — busca global em todas as paginas
+  // SPOTLIGHT COMMAND PALETTE (CTRL+K) — busca global em minicards Aether OS
   // =========================================================================
   const cmdOv = document.createElement("div");
   cmdOv.className = "aether-cmd-ov";
   cmdOv.innerHTML = `
     <div class="aether-cmd" role="dialog" aria-modal="true" aria-label="Busca rápida">
-      <input class="aether-cmd-in" id="aetherCmdIn" type="text" placeholder="✦ Buscar em todos os links (nome, descrição, categoria)…" autocomplete="off">
+      <div class="aether-cmd-top">
+        <span style="color:#38bdf8;font-size:1rem">✦</span>
+        <input class="aether-cmd-in" id="aetherCmdIn" type="text" placeholder="Buscar produto, ferramenta ou assunto…" autocomplete="off">
+        <div class="aether-cmd-tools">
+          <span class="aether-cmd-count" id="aetherCmdCount"></span>
+          <button type="button" class="aether-cmd-vfilter" id="aetherCmdVidOnly">▶ Com vídeo</button>
+          <button type="button" class="aether-cmd-esc" id="aetherCmdEsc">ESC</button>
+        </div>
+      </div>
       <div class="aether-cmd-list" id="aetherCmdList"></div>
     </div>
   `;
@@ -534,7 +542,33 @@
 
   const cmdIn = document.getElementById("aetherCmdIn");
   const cmdList = document.getElementById("aetherCmdList");
+  const cmdCount = document.getElementById("aetherCmdCount");
+  const cmdVidBtn = document.getElementById("aetherCmdVidOnly");
   let allDados = null;
+  let cmdOnlyVideo = false;
+
+  function shortProductName(nome) {
+    let s = String(nome || "").trim();
+    // Se for dono/repo ou url com barra, pega apenas o nome do projeto/produto
+    if (s.includes("/") && !s.includes(" ")) {
+      const parts = s.replace(/\/+$/, "").split("/");
+      s = parts[parts.length - 1] || s;
+    }
+    // Limpa prefixos tipo "Fluxer · "
+    if (s.includes(" · ")) {
+      const parts = s.split(" · ");
+      if (parts[0].length <= 16 && parts[1]) s = parts[1];
+    }
+    return s;
+  }
+
+  function cleanSearchDesc(desc) {
+    return String(desc || "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/^\s*[\d.,]+k?★\s*·\s*/i, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
 
   async function ensureDados() {
     if (allDados) return allDados;
@@ -555,26 +589,43 @@
 
   function renderCmd(term) {
     const q = (term || "").toLowerCase().trim();
-    const list = allDados || [];
-    const hits = q
-      ? list.filter(d => (d.nome + " " + d.desc + " " + d.cat).toLowerCase().includes(q)).slice(0, 30)
-      : list.slice(-12).reverse();
+    let list = allDados || [];
+    if (cmdOnlyVideo) list = list.filter(d => !!d.video);
+    const matched = q
+      ? list.filter(d => (d.nome + " " + d.desc + " " + d.cat).toLowerCase().includes(q))
+      : list.slice(-16).reverse();
+    const hits = matched.slice(0, 24);
+    cmdCount.textContent = q
+      ? `${matched.length} ${matched.length === 1 ? "item" : "itens"}`
+      : `Recentes (${hits.length})`;
     if (!hits.length) {
-      cmdList.innerHTML = `<div class="aether-cmd-empty">${list.length ? "Nenhum resultado para essa busca." : "Abra pelo GitHub Pages ou na página inicial para busca global."}</div>`;
+      cmdList.innerHTML = `<div class="aether-cmd-empty">${list.length ? "Nenhum produto encontrado para essa busca." : "Abra pelo GitHub Pages ou na página inicial para busca global."}</div>`;
       return;
     }
-    cmdList.innerHTML = hits.map(d => `
-      <div class="aether-cmd-item">
-        <div class="aether-cmd-info">
-          <a class="aether-cmd-name" href="${E(d.url)}" target="_blank" rel="noopener">${E(d.nome)}</a>
-          <div class="aether-cmd-sub">${E(d.cat)} · ${E(d.desc)}</div>
+    cmdList.innerHTML = hits.map(d => {
+      const titulo = shortProductName(d.nome);
+      const desc = cleanSearchDesc(d.desc);
+      const inicial = (titulo[0] || "N").toUpperCase();
+      return `
+        <div class="aether-cmd-card">
+          <a class="aether-cmd-thumb" href="${E(d.url)}" target="_blank" rel="noopener" title="${E(titulo)}">
+            ${d.img
+              ? `<img src="${raiz}img/${E(d.img)}" loading="lazy" alt="">`
+              : `<span>${E(inicial)}</span>`}
+          </a>
+          <div class="aether-cmd-info">
+            <div>
+              <a class="aether-cmd-name" href="${E(d.url)}" target="_blank" rel="noopener" title="${E(d.nome)}">${E(titulo)}</a>
+              <div class="aether-cmd-sub">${E(desc)}</div>
+            </div>
+            <div class="aether-cmd-acts">
+              ${d.video ? `<button type="button" class="aether-cmd-btn-vid" data-cmdyt="${E(d.video)}" data-cmdtitle="${E(titulo)}">▶ Vídeo</button>` : ""}
+              <a class="aether-cmd-btn-open" href="${E(d.url)}" target="_blank" rel="noopener">Abrir ↗</a>
+            </div>
+          </div>
         </div>
-        <div class="aether-acts">
-          ${d.video ? `<button type="button" class="aether-act" data-cmdyt="${E(d.video)}" data-cmdtitle="${E(d.nome)}">▶ Vídeo</button>` : ""}
-          <a class="aether-act" href="${E(d.url)}" target="_blank" rel="noopener">Abrir ↗</a>
-        </div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   async function openCmd() {
@@ -589,6 +640,12 @@
   }
 
   document.getElementById("aetherCmdOpen").onclick = openCmd;
+  document.getElementById("aetherCmdEsc").onclick = closeCmd;
+  cmdVidBtn.onclick = () => {
+    cmdOnlyVideo = !cmdOnlyVideo;
+    cmdVidBtn.classList.toggle("on", cmdOnlyVideo);
+    renderCmd(cmdIn.value);
+  };
   const sideCmdBtn = document.getElementById("aetherSideCmd");
   if (sideCmdBtn) sideCmdBtn.onclick = openCmd;
   cmdOv.addEventListener("click", e => {

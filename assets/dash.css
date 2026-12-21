@@ -610,35 +610,111 @@ td.video a:hover::after{transform:scale(1.18);background:linear-gradient(135deg,
   display:none;
 }
 
-/* ---------- Command Palette Ctrl+K ---------- */
+/* ---------- Command Palette Ctrl+K (minicards Aether OS) ---------- */
 .aether-cmd-ov{
   position:fixed;inset:0;z-index:110;
-  background:rgba(3,5,12,0.78);backdrop-filter:blur(12px);
-  display:none;align-items:flex-start;justify-content:center;padding:8vh 16px 24px;
+  background:rgba(3,5,14,0.78);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:none;align-items:flex-start;justify-content:center;padding:6vh 16px 24px;
 }
 .aether-cmd-ov.open{display:flex}
 .aether-cmd{
-  width:100%;max-width:680px;
-  background:rgba(10,15,30,0.96);
-  border:1px solid rgba(56,189,248,0.45);border-radius:18px;overflow:hidden;
-  box-shadow:0 28px 80px rgba(0,0,0,0.75), 0 0 36px rgba(56,189,248,0.18);
+  width:100%;max-width:860px;
+  background:linear-gradient(165deg,rgba(18,26,54,0.95),rgba(8,12,26,0.97));
+  border:1px solid rgba(56,189,248,0.42);border-radius:20px;overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,0.82), 0 0 44px rgba(56,189,248,0.18), inset 0 1px 0 rgba(255,255,255,0.16);
+  animation:aetherWinIn .18s cubic-bezier(.22,1,.36,1);
+}
+.aether-cmd-top{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;
+  border-bottom:1px solid rgba(255,255,255,0.09);
+  background:rgba(4,7,18,0.45);
 }
 .aether-cmd-in{
-  width:100%;border:0;outline:0;background:transparent;color:#fff;
-  font-size:.98rem;padding:16px 18px;border-bottom:1px solid var(--borda);
+  flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;
+  font-size:.95rem;padding:4px 2px;
 }
 .aether-cmd-in::placeholder{color:var(--fraco)}
-.aether-cmd-list{max-height:58vh;overflow-y:auto;padding:8px}
-.aether-cmd-item{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:10px 12px;border-radius:12px;transition:background .12s;
+.aether-cmd-tools{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.aether-cmd-count{font-size:.72rem;color:var(--suave);font-weight:600;padding-right:4px}
+.aether-cmd-vfilter{
+  border:1px solid var(--borda2);background:rgba(255,255,255,0.05);color:#cbd5e1;
+  border-radius:9px;padding:5px 10px;font-size:.72rem;font-weight:700;cursor:pointer;
+  transition:all .15s;
 }
-.aether-cmd-item:hover{background:rgba(56,189,248,0.12)}
-.aether-cmd-info{min-width:0;flex:1}
-.aether-cmd-name{font-family:ui-monospace,Consolas,monospace;font-size:.84rem;font-weight:700;color:#fff;text-decoration:none}
-.aether-cmd-name:hover{color:var(--ciano);text-decoration:underline}
-.aether-cmd-sub{font-size:.74rem;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.aether-cmd-empty{padding:24px;text-align:center;color:var(--suave);font-size:.84rem}
+.aether-cmd-vfilter:hover{border-color:var(--ciano);color:#fff}
+.aether-cmd-vfilter.on{
+  background:linear-gradient(135deg,rgba(56,189,248,0.28),rgba(168,85,247,0.32));
+  border-color:var(--ciano);color:#fff;box-shadow:0 0 14px rgba(56,189,248,0.2);
+}
+.aether-cmd-esc{
+  border:1px solid var(--borda);background:rgba(255,255,255,0.05);color:var(--suave);
+  border-radius:8px;padding:4px 8px;font-size:.68rem;font-family:ui-monospace,Consolas,monospace;
+  cursor:pointer;transition:all .14s;
+}
+.aether-cmd-esc:hover{background:rgba(239,68,68,0.22);border-color:#ef4444;color:#fff}
+.aether-cmd-list{
+  max-height:66vh;overflow-y:auto;padding:14px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+.aether-cmd-card{
+  display:flex;align-items:stretch;gap:11px;
+  padding:10px;border-radius:14px;
+  background:linear-gradient(155deg,rgba(255,255,255,0.06),rgba(12,18,36,0.72));
+  border:1px solid rgba(255,255,255,0.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.10);
+  transition:transform .16s ease,border-color .16s,box-shadow .16s,background .16s;
+}
+.aether-cmd-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(56,189,248,0.5);
+  background:linear-gradient(155deg,rgba(56,189,248,0.10),rgba(18,24,48,0.85));
+  box-shadow:0 10px 26px rgba(0,0,0,0.42), 0 0 20px rgba(56,189,248,0.12);
+}
+.aether-cmd-thumb{
+  width:78px;height:62px;border-radius:10px;overflow:hidden;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(56,189,248,0.18),rgba(168,85,247,0.22));
+  border:1px solid rgba(255,255,255,0.12);
+  display:grid;place-items:center;position:relative;
+  text-decoration:none;
+}
+.aether-cmd-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s}
+.aether-cmd-card:hover .aether-cmd-thumb img{transform:scale(1.07)}
+.aether-cmd-thumb span{font-weight:900;font-size:1rem;color:#e0f2fe}
+.aether-cmd-info{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.aether-cmd-name{
+  font-size:.84rem;font-weight:700;color:#fff;text-decoration:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;
+}
+.aether-cmd-name:hover{color:var(--ciano)}
+.aether-cmd-sub{
+  font-size:.73rem;color:#94a3b8;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.aether-cmd-acts{display:flex;align-items:center;gap:6px;margin-top:2px}
+.aether-cmd-btn-vid{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:8px;border:0;
+  background:linear-gradient(135deg,#38bdf8,#a855f7);color:#040712;
+  font-size:.7rem;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 12px rgba(56,189,248,0.28);
+  transition:transform .14s,filter .14s;
+}
+.aether-cmd-btn-vid:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.aether-cmd-btn-open{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:8px;text-decoration:none;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(56,189,248,0.28);
+  color:#e0f2fe;font-size:.7rem;font-weight:700;
+  transition:all .14s;
+}
+.aether-cmd-btn-open:hover{background:rgba(56,189,248,0.2);border-color:var(--ciano);color:#fff}
+.aether-cmd-empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--suave);font-size:.84rem}
+@media (max-width:720px){
+  .aether-cmd-list{grid-template-columns:1fr}
+  .aether-cmd-count{display:none}
+}
 
 footer{color:var(--fraco)!important;border-top:1px solid var(--borda);padding-top:18px;margin-top:44px!important;font-size:.75rem}
 
