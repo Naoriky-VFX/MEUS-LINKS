@@ -20,26 +20,43 @@
     try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch {}
   }
 
-  // ---- menu lateral
+  // ---- icones e cores por categoria (sidebar futurista)
+  const catMeta = {
+    "Consoles": { c: "#22d3ee", short: "Consoles", svg: '<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>' },
+    "Servidores de jogos online": { c: "#60a5fa", short: "Servidores", svg: '<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/>' },
+    "Tutos-Design-Produto-Padrõe-Code": { c: "#f472b6", short: "Design & Code", svg: '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>' },
+    "IA": { c: "#a855f7", short: "IA & Agentes", svg: '<path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/>' },
+    "Ports & mods de jogos": { c: "#fb923c", short: "Ports & Mods", svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+    "Windows & software": { c: "#34d399", short: "Software", svg: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>' },
+    "Estudos & livros": { c: "#fbbf24", short: "Estudos", svg: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+  };
+  const homeSvg = '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>';
+
+  // ---- menu lateral futurista
   let grupoAtual = null, pastaAtual = null;
-  const nav = mapa.map(g => {
-    const dentro = atual === g.href || g.itens.some(i => i.href === atual);
-    if (dentro) grupoAtual = g;
-    const subs = g.itens.map(i => {
-      if (i.href === atual) pastaAtual = i;
-      return `<a href="${raiz}${E(i.href)}" class="${i.href === atual ? "on" : ""}"><span>${E(i.nome)}</span><span class="dash-n">${num(i.num)}</span></a>`;
+  const nav =
+    `<div class="dash-g"><a href="${raiz}index.html" class="${atual === "index.html" ? "on" : ""}" style="--c:#38bdf8"><span class="dash-g-left"><span class="dash-ic"><svg viewBox="0 0 24 24">${homeSvg}</svg></span><span class="dash-g-label">Início</span></span></a></div>` +
+    mapa.map(g => {
+      const dentro = atual === g.href || g.itens.some(i => i.href === atual);
+      if (dentro) grupoAtual = g;
+      const meta = catMeta[g.nome] || { c: "#38bdf8", short: g.nome, svg: '<circle cx="12" cy="12" r="6"/>' };
+      const subs = g.itens.map(i => {
+        if (i.href === atual) pastaAtual = i;
+        return `<a href="${raiz}${E(i.href)}" class="${i.href === atual ? "on" : ""}"><span>${E(i.nome)}</span><span class="dash-n">${num(i.num)}</span></a>`;
+      }).join("");
+      return `<div class="dash-g"><a href="${raiz}${E(g.href)}" class="${atual === g.href ? "on" : ""}" style="--c:${meta.c}" title="${E(g.nome)}"><span class="dash-g-left"><span class="dash-ic"><svg viewBox="0 0 24 24">${meta.svg}</svg></span><span class="dash-g-label">${E(meta.short)}</span></span><span class="dash-n">${num(g.num)}</span></a>` +
+        (subs && dentro ? `<div class="dash-sub">${subs}</div>` : "") + "</div>";
     }).join("");
-    return `<div class="dash-g"><a href="${raiz}${E(g.href)}" class="${atual === g.href ? "on" : ""}"><span>${E(g.nome)}</span><span class="dash-n">${num(g.num)}</span></a>` +
-      (subs && dentro ? `<div class="dash-sub">${subs}</div>` : "") + "</div>";
-  }).join("");
 
   const total = window.MAPA_TOTAL || mapa.reduce((s, g) => s + Number(num(g.num)), 0);
+  const totalPastas = mapa.reduce((s, g) => s + Math.max(g.itens.length, 1), 0);
   const lateral = document.createElement("aside");
   lateral.className = "dash-lateral";
   lateral.innerHTML =
-    `<a class="dash-marca" href="${raiz}index.html"><span class="dash-logo">N</span><span><b>MEUS LINKS</b><small>${total} links · AETHER OS</small></span></a>` +
-    `<nav class="dash-nav"><div class="dash-rot">Módulos</div>${nav}</nav>` +
-    `<div class="dash-rodape"><span>links.programer.site</span></div>`;
+    `<a class="dash-marca" href="${raiz}index.html"><span class="dash-logo">N</span><span><b>AETHER // LINKS</b><small>ONLINE · ${total} projetos</small></span></a>` +
+    `<button class="dash-side-search" id="aetherSideCmd" type="button"><span>✦ Busca rápida…</span><kbd>Ctrl K</kbd></button>` +
+    `<nav class="dash-nav"><div class="dash-rot">Módulos do Sistema</div>${nav}</nav>` +
+    `<div class="dash-rodape"><div class="dash-rodape-top"><span>● ${total} LINKS</span><span>${totalPastas} PASTAS</span></div><div class="dash-rodape-bar"><div></div></div></div>`;
 
   const veu = document.createElement("div");
   veu.className = "dash-veu";
@@ -59,42 +76,10 @@
   }
   topo.innerHTML =
     `<div class="dash-topo-esq"><button class="dash-abre" aria-label="Menu">☰</button><div class="dash-trilha">${trilha}</div></div>` +
-    `<div class="dash-topo-dir"><button class="aether-cmd-btn" id="aetherCmdOpen" type="button"><span>✦ Busca rápida…</span><kbd>Ctrl K</kbd></button></div>`;
+    `<div class="dash-topo-dir"><button class="aether-cmd-btn" id="aetherCmdOpen" type="button"><span>✦ Buscar em tudo…</span><kbd>Ctrl K</kbd></button></div>`;
   topo.querySelector(".dash-abre").onclick = () => document.body.classList.toggle("dash-menu");
 
   document.body.prepend(lateral, veu, topo);
-
-  // ---- dock espacial flutuante no rodape
-  const dockIcons = {
-    "Consoles": "🕹️",
-    "Servidores de jogos online": "🌐",
-    "Tutos-Design-Produto-Padrõe-Code": "🎨",
-    "IA": "✦",
-    "Ports & mods de jogos": "🎮",
-    "Windows & software": "🖥️",
-    "Estudos & livros": "📚",
-  };
-  const dockShort = {
-    "Servidores de jogos online": "Servidores",
-    "Tutos-Design-Produto-Padrõe-Code": "Design",
-    "Ports & mods de jogos": "Ports",
-    "Windows & software": "Software",
-    "Estudos & livros": "Estudos",
-  };
-  if (mapa.length) {
-    const dock = document.createElement("nav");
-    dock.className = "aether-dock";
-    dock.setAttribute("aria-label", "Acesso rápido");
-    dock.innerHTML =
-      `<a href="${raiz}index.html" class="${atual === "index.html" ? "on" : ""}">⌂ Início</a>` +
-      mapa.map(g => {
-        const on = grupoAtual && grupoAtual.href === g.href;
-        const ic = dockIcons[g.nome] || "•";
-        const lb = dockShort[g.nome] || g.nome;
-        return `<a href="${raiz}${E(g.href)}" class="${on ? "on" : ""}">${ic} ${E(lb)}</a>`;
-      }).join("");
-    document.body.appendChild(dock);
-  }
 
   // ---- numeros na pagina inicial
   if (atual === "index.html" && typeof LISTA !== "undefined") {
@@ -147,7 +132,12 @@
         `).join("");
         gridRec.addEventListener("click", e => {
           const btn = e.target.closest("[data-homeyt]");
-          if (btn) openYtModal(btn.dataset.homeyt, btn.dataset.hometitle, "https://www.youtube.com/watch?v=" + btn.dataset.homeyt);
+          if (btn) {
+            const card = btn.closest(".aether-card");
+            const ytUrl = "https://www.youtube.com/watch?v=" + btn.dataset.homeyt;
+            if (card) playInlineInCard(card, btn.dataset.homeyt, btn.dataset.hometitle, ytUrl);
+            else openYtModal(btn.dataset.homeyt, btn.dataset.hometitle, ytUrl);
+          }
         });
         cats.before(secRec, gridRec);
       }
@@ -220,13 +210,53 @@
     ytBox.style.width = "";
   }
 
-  function openYtModal(videoId, title, originalUrl) {
+  // ---- Player inline DENTRO do proprio card onde o usuario clicou
+  let activeInline = null;
+  function stopInlinePlayer() {
+    if (!activeInline) return;
+    const { media, originalHtml } = activeInline;
+    media.classList.remove("is-playing");
+    media.innerHTML = originalHtml;
+    activeInline = null;
+  }
+
+  function playInlineInCard(card, videoId, title, originalUrl) {
+    const media = card.querySelector(".aether-media");
+    if (!media) return openYtModal(videoId, title, originalUrl);
+    if (activeInline && activeInline.media === media) return;
+    stopInlinePlayer();
+    const originalHtml = media.innerHTML;
+    activeInline = { media, originalHtml };
+    media.classList.add("is-playing");
+    media.innerHTML = `
+      <div class="aether-inline-player">
+        <div class="aether-inline-bar">
+          <button type="button" class="aether-in-max" title="Maximizar vídeo">⛶ Maximizar</button>
+          <a href="${E(originalUrl || ("https://www.youtube.com/watch?v=" + videoId))}" target="_blank" rel="noopener" title="Abrir no YouTube">↗ YT</a>
+          <button type="button" class="aether-in-close" title="Fechar vídeo">✕</button>
+        </div>
+        <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0" title="${E(title || "Tutorial")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    `;
+    media.querySelector(".aether-in-close").onclick = e => {
+      e.stopPropagation();
+      stopInlinePlayer();
+    };
+    media.querySelector(".aether-in-max").onclick = e => {
+      e.stopPropagation();
+      stopInlinePlayer();
+      openYtModal(videoId, title, originalUrl, true);
+    };
+  }
+
+  function openYtModal(videoId, title, originalUrl, startMax = false) {
+    stopInlinePlayer();
     ytTitle.textContent = title || "Vídeo Tutorial";
     ytExt.href = originalUrl || ("https://www.youtube.com/watch?v=" + videoId);
     ytIframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
     ytNote.style.display = location.protocol === "file:" ? "block" : "none";
-    ytModal.classList.remove("is-max");
-    ytMaxBtn.textContent = "⛶";
+    ytModal.classList.toggle("is-max", !!startMax);
+    ytMaxBtn.textContent = startMax ? "❐" : "⛶";
     ytModal.classList.add("open");
   }
 
@@ -316,7 +346,7 @@
 
   document.getElementById("aetherYtClose").onclick = closeYtModal;
   ytModal.addEventListener("click", e => {
-    if (e.target === ytModal && ytModal.classList.contains("is-max")) closeYtModal();
+    if (e.target === ytModal) closeYtModal();
   });
 
   // Intercepta qualquer clique em link de vídeo do YouTube no site
@@ -475,7 +505,9 @@
       }
       const ytBtn = e.target.closest("[data-yt]");
       if (ytBtn) {
-        openYtModal(ytBtn.dataset.yt, ytBtn.dataset.yttitle, ytBtn.dataset.yturl);
+        const card = ytBtn.closest(".aether-card");
+        if (card) playInlineInCard(card, ytBtn.dataset.yt, ytBtn.dataset.yttitle, ytBtn.dataset.yturl);
+        else openYtModal(ytBtn.dataset.yt, ytBtn.dataset.yttitle, ytBtn.dataset.yturl);
       }
     });
 
@@ -557,6 +589,8 @@
   }
 
   document.getElementById("aetherCmdOpen").onclick = openCmd;
+  const sideCmdBtn = document.getElementById("aetherSideCmd");
+  if (sideCmdBtn) sideCmdBtn.onclick = openCmd;
   cmdOv.addEventListener("click", e => {
     if (e.target === cmdOv) closeCmd();
   });
@@ -577,6 +611,7 @@
     } else if (e.key === "Escape") {
       if (ytModal.classList.contains("open")) closeYtModal();
       else if (cmdOv.classList.contains("open")) closeCmd();
+      else if (activeInline) stopInlinePlayer();
     }
   });
 })();
