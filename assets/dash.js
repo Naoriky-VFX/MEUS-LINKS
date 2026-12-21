@@ -114,6 +114,44 @@
     if (head) head.after(kpis);
     const cats = document.querySelector(".categorias");
     if (cats) {
+      // Secao de recentes com cards Spatial + player iframe direto na Home
+      const recentes = lista.slice(-6).reverse();
+      if (recentes.length) {
+        const secRec = document.createElement("div");
+        secRec.className = "dash-sec";
+        secRec.textContent = "Adicionados Recentemente";
+        const gridRec = document.createElement("div");
+        gridRec.className = "aether-cards";
+        gridRec.innerHTML = recentes.map(it => `
+          <article class="aether-card">
+            <div class="aether-media">
+              ${it.img
+                ? `<a href="${E(it.url)}" target="_blank" rel="noopener"><img src="${raiz}img/${E(it.img)}" loading="lazy" alt=""></a>`
+                : `<div class="aether-media-empty">${E(it.nome)}</div>`}
+              ${it.video
+                ? `<button type="button" class="aether-play-badge" data-homeyt="${E(it.video)}" data-hometitle="${E(it.nome)}">▶ Assistir Tutorial</button>`
+                : ""}
+            </div>
+            <div class="aether-body">
+              <a class="aether-title" href="${E(it.url)}" target="_blank" rel="noopener">${E(it.nome)}</a>
+              <div class="aether-desc">${E(it.desc)}</div>
+              <div class="aether-foot">
+                <span class="aether-pasta" title="${E(it.cat)}">${E(it.cat)}</span>
+                <div class="aether-acts">
+                  ${it.video ? `<button type="button" class="aether-act" data-homeyt="${E(it.video)}" data-hometitle="${E(it.nome)}">▶ Vídeo</button>` : ""}
+                  <a class="aether-act" href="${E(it.url)}" target="_blank" rel="noopener">Abrir ↗</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join("");
+        gridRec.addEventListener("click", e => {
+          const btn = e.target.closest("[data-homeyt]");
+          if (btn) openYtModal(btn.dataset.homeyt, btn.dataset.hometitle, "https://www.youtube.com/watch?v=" + btn.dataset.homeyt);
+        });
+        cats.before(secRec, gridRec);
+      }
+
       const t = document.createElement("div");
       t.className = "dash-sec";
       t.textContent = "Módulos & Categorias";
