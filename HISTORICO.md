@@ -4,6 +4,18 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
 
 ---
 
+## 21/12/2026 — abas do GitHub abertas no Firefox
+
+### O que mudou
+
+- **IA · Workspaces de agentes**: `marmottajr/habblaud` (escritório virtual em pixel art para acompanhar agentes em tempo real, com vídeo tutorial em PT-BR e print do escritório).
+- **IA · Agentes**: `greekr4/playwright-bot-bypass` (skill do Claude Code para automação com Playwright; sem vídeo dedicado, com demo ilustrativa `demo.gif`).
+- **Ports & mods de jogos**: `PathOfBuildingCommunity/PathOfBuilding-PoE2` (planejador offline de builds de Path of Exile 2, com vídeo guia completo em PT-BR e print do app).
+- Ignorados os próprios repositórios (`Naoriky-VFX/MEUS-LINKS`, `Naoriky-VFX/BSPA`) e links já salvos (`dinbtechit/vscode-theme`, `horadrins-builds`).
+- Contadores conferidos, menu lateral regenerado e rodapés atualizados para 21/12/2026.
+
+---
+
 ## 07/12/2026 — abas do GitHub abertas no Firefox
 
 ### O que mudou

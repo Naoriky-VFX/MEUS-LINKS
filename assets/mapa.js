@@ -103,7 +103,7 @@ window.MAPA = [
  {
   "nome": "IA",
   "href": "ia/index.html",
-  "num": "204 links · 11 pastas",
+  "num": "206 links · 11 pastas",
   "itens": [
    {
     "nome": "Terminal / CLI",
@@ -113,12 +113,12 @@ window.MAPA = [
    {
     "nome": "Agentes",
     "href": "ia/agentes/index.html",
-    "num": "28 links"
+    "num": "29 links"
    },
    {
     "nome": "Workspaces de agentes",
     "href": "ia/workspaces/index.html",
-    "num": "20 links"
+    "num": "21 links"
    },
    {
     "nome": "APIs de IA",
@@ -165,7 +165,7 @@ window.MAPA = [
  {
   "nome": "Ports & mods de jogos",
   "href": "ports/index.html",
-  "num": "25 links",
+  "num": "26 links",
   "itens": []
  },
  {
@@ -181,4 +181,4 @@ window.MAPA = [
   "itens": []
  }
 ];
-window.MAPA_TOTAL = 361;
+window.MAPA_TOTAL = 364;
