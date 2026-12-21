@@ -1,13 +1,24 @@
-/* Dashboard: menu lateral, trilha no topo e numeros na pagina inicial. So acrescenta coisas; os links das paginas ficam como estao. */
+/* AETHER OS — Spatial Glass Dashboard, YouTube iframe Modal, Cards/Tabela, Favoritos, Dock e Spotlight Ctrl+K.
+   So acrescenta camada visual e interativa; os links das paginas ficam intactos. */
 (function () {
   const eu = document.currentScript;
   const raiz = eu.dataset.raiz || "";
   const base = new URL(raiz || "./", location.href);
   let atual = decodeURIComponent(location.href.replace(/[?#].*$/, "").slice(base.href.length));
   if (!atual || atual.endsWith("/")) atual += "index.html";
+
   const E = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const num = t => (String(t).match(/\d+/) || ["0"])[0];
   const mapa = window.MAPA || [];
+
+  // ---- favoritos persistidos no navegador
+  const FAV_KEY = "aether_links_favs_v1";
+  const VIEW_KEY = "aether_links_view_v1";
+  let favs = new Set();
+  try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch {}
+  function saveFavs() {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch {}
+  }
 
   // ---- menu lateral
   let grupoAtual = null, pastaAtual = null;
@@ -21,26 +32,69 @@
     return `<div class="dash-g"><a href="${raiz}${E(g.href)}" class="${atual === g.href ? "on" : ""}"><span>${E(g.nome)}</span><span class="dash-n">${num(g.num)}</span></a>` +
       (subs && dentro ? `<div class="dash-sub">${subs}</div>` : "") + "</div>";
   }).join("");
+
   const total = window.MAPA_TOTAL || mapa.reduce((s, g) => s + Number(num(g.num)), 0);
   const lateral = document.createElement("aside");
   lateral.className = "dash-lateral";
-  lateral.innerHTML = `<a class="dash-marca" href="${raiz}index.html"><span class="dash-logo">L</span><span><b>MEUS LINKS</b><small>${total} links · GitHub + tutorial</small></span></a>` +
-    `<nav class="dash-nav"><div class="dash-rot">Categorias</div>${nav}</nav><div class="dash-rodape">links.programer.site</div>`;
+  lateral.innerHTML =
+    `<a class="dash-marca" href="${raiz}index.html"><span class="dash-logo">N</span><span><b>MEUS LINKS</b><small>${total} links · AETHER OS</small></span></a>` +
+    `<nav class="dash-nav"><div class="dash-rot">Módulos</div>${nav}</nav>` +
+    `<div class="dash-rodape"><span>links.programer.site</span></div>`;
+
   const veu = document.createElement("div");
   veu.className = "dash-veu";
   veu.onclick = () => document.body.classList.remove("dash-menu");
 
-  // ---- topo com trilha
+  // ---- topo com trilha + botao Ctrl+K
   const topo = document.createElement("div");
   topo.className = "dash-topo";
   const h1 = document.querySelector("header h1");
   let trilha = `<a href="${raiz}index.html">Início</a>`;
-  if (grupoAtual) trilha += ` / ` + (pastaAtual ? `<a href="${raiz}${E(grupoAtual.href)}">${E(grupoAtual.nome)}</a> / <b>${E(pastaAtual.nome)}</b>` : `<b>${E(grupoAtual.nome)}</b>`);
-  else if (atual !== "index.html" && h1) trilha += ` / <b>${E(h1.textContent)}</b>`;
-  topo.innerHTML = `<button class="dash-abre" aria-label="Menu">☰</button><div class="dash-trilha">${trilha}</div>`;
-  topo.querySelector("button").onclick = () => document.body.classList.toggle("dash-menu");
+  if (grupoAtual) {
+    trilha += ` / ` + (pastaAtual
+      ? `<a href="${raiz}${E(grupoAtual.href)}">${E(grupoAtual.nome)}</a> / <b>${E(pastaAtual.nome)}</b>`
+      : `<b>${E(grupoAtual.nome)}</b>`);
+  } else if (atual !== "index.html" && h1) {
+    trilha += ` / <b>${E(h1.textContent)}</b>`;
+  }
+  topo.innerHTML =
+    `<div class="dash-topo-esq"><button class="dash-abre" aria-label="Menu">☰</button><div class="dash-trilha">${trilha}</div></div>` +
+    `<div class="dash-topo-dir"><button class="aether-cmd-btn" id="aetherCmdOpen" type="button"><span>✦ Busca rápida…</span><kbd>Ctrl K</kbd></button></div>`;
+  topo.querySelector(".dash-abre").onclick = () => document.body.classList.toggle("dash-menu");
 
   document.body.prepend(lateral, veu, topo);
+
+  // ---- dock espacial flutuante no rodape
+  const dockIcons = {
+    "Consoles": "🕹️",
+    "Servidores de jogos online": "🌐",
+    "Tutos-Design-Produto-Padrõe-Code": "🎨",
+    "IA": "✦",
+    "Ports & mods de jogos": "🎮",
+    "Windows & software": "🖥️",
+    "Estudos & livros": "📚",
+  };
+  const dockShort = {
+    "Servidores de jogos online": "Servidores",
+    "Tutos-Design-Produto-Padrõe-Code": "Design",
+    "Ports & mods de jogos": "Ports",
+    "Windows & software": "Software",
+    "Estudos & livros": "Estudos",
+  };
+  if (mapa.length) {
+    const dock = document.createElement("nav");
+    dock.className = "aether-dock";
+    dock.setAttribute("aria-label", "Acesso rápido");
+    dock.innerHTML =
+      `<a href="${raiz}index.html" class="${atual === "index.html" ? "on" : ""}">⌂ Início</a>` +
+      mapa.map(g => {
+        const on = grupoAtual && grupoAtual.href === g.href;
+        const ic = dockIcons[g.nome] || "•";
+        const lb = dockShort[g.nome] || g.nome;
+        return `<a href="${raiz}${E(g.href)}" class="${on ? "on" : ""}">${ic} ${E(lb)}</a>`;
+      }).join("");
+    document.body.appendChild(dock);
+  }
 
   // ---- numeros na pagina inicial
   if (atual === "index.html" && typeof LISTA !== "undefined") {
@@ -52,18 +106,342 @@
     const kpis = document.createElement("div");
     kpis.className = "dash-kpis";
     kpis.innerHTML =
-      `<div class="dash-kpi"><span>Links</span><b>${lista.length}</b><i>no site inteiro</i></div>` +
-      `<div class="dash-kpi"><span>Categorias</span><b>${mapa.length}</b><i>${pastas} pastas</i></div>` +
-      `<div class="dash-kpi"><span>Com vídeo</span><b>${comVideo}</b><i>${pct}% com tutorial</i><div class="dash-barra"><div style="width:${pct}%"></div></div></div>` +
-      (maior ? `<div class="dash-kpi"><span>Maior categoria</span><b>${num(maior.num)}</b><i>${E(maior.nome)}</i></div>` : "");
+      `<div class="dash-kpi"><span>Projetos</span><b>${lista.length}</b><i>indexados no catálogo</i></div>` +
+      `<div class="dash-kpi"><span>Módulos</span><b>${mapa.length}</b><i>${pastas} pastas organizadas</i></div>` +
+      `<div class="dash-kpi"><span>Com Tutorial YT</span><b>${comVideo}</b><i>${pct}% com vídeo no player</i><div class="dash-barra"><div style="width:${pct}%"></div></div></div>` +
+      (maior ? `<div class="dash-kpi"><span>Maior Setor</span><b>${num(maior.num)}</b><i>${E(maior.nome)}</i></div>` : "");
     const head = document.querySelector("header");
-    head.after(kpis);
+    if (head) head.after(kpis);
     const cats = document.querySelector(".categorias");
     if (cats) {
       const t = document.createElement("div");
       t.className = "dash-sec";
-      t.textContent = "Categorias";
+      t.textContent = "Módulos & Categorias";
       cats.before(t);
     }
   }
+
+  // =========================================================================
+  // MODAL PLAYER YOUTUBE (IFRAME) — funciona em HTTPS no GitHub Pages
+  // =========================================================================
+  const ytModal = document.createElement("div");
+  ytModal.className = "aether-modal";
+  ytModal.innerHTML = `
+    <div class="aether-yt-box" role="dialog" aria-modal="true" aria-label="Player de vídeo">
+      <div class="aether-yt-head">
+        <div class="aether-yt-title" id="aetherYtTitle">Tutorial em Vídeo</div>
+        <div class="aether-yt-acts">
+          <a class="aether-yt-ext" id="aetherYtExt" href="#" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+          <button class="aether-yt-close" id="aetherYtClose" type="button" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="aether-yt-frame">
+        <iframe id="aetherYtIframe" src="" title="YouTube tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="aether-yt-note" id="aetherYtNote">
+        Você está abrindo o arquivo direto do disco (<code>file://</code>). No GitHub Pages (HTTPS) o player toca normalmente aqui dentro; localmente, use o botão <b>Abrir no YouTube ↗</b> acima se o YouTube bloquear o embed.
+      </div>
+    </div>
+  `;
+  document.body.appendChild(ytModal);
+
+  const ytIframe = document.getElementById("aetherYtIframe");
+  const ytTitle = document.getElementById("aetherYtTitle");
+  const ytExt = document.getElementById("aetherYtExt");
+  const ytNote = document.getElementById("aetherYtNote");
+
+  function extractYtId(url) {
+    try {
+      const u = new URL(url, location.href);
+      if (u.hostname.includes("youtube.com")) {
+        if (u.pathname === "/watch") return u.searchParams.get("v");
+        const m = u.pathname.match(/^\/(?:embed|shorts)\/([A-Za-z0-9_-]{6,})/);
+        if (m) return m[1];
+      }
+      if (u.hostname === "youtu.be") {
+        const m = u.pathname.match(/^\/([A-Za-z0-9_-]{6,})/);
+        if (m) return m[1];
+      }
+    } catch {}
+    return null;
+  }
+
+  function openYtModal(videoId, title, originalUrl) {
+    ytTitle.textContent = title || "Vídeo Tutorial";
+    ytExt.href = originalUrl || ("https://www.youtube.com/watch?v=" + videoId);
+    ytIframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
+    ytNote.style.display = location.protocol === "file:" ? "block" : "none";
+    ytModal.classList.add("open");
+  }
+
+  function closeYtModal() {
+    ytModal.classList.remove("open");
+    ytIframe.src = "";
+  }
+
+  document.getElementById("aetherYtClose").onclick = closeYtModal;
+  ytModal.addEventListener("click", e => {
+    if (e.target === ytModal) closeYtModal();
+  });
+
+  // Intercepta qualquer clique em link de vídeo do YouTube no site
+  document.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.id === "aetherYtExt") return;
+    const vid = extractYtId(a.href);
+    if (!vid) return;
+    e.preventDefault();
+    const t = a.getAttribute("title") || a.querySelector(".titulo-video")?.textContent || a.textContent.trim() || "Tutorial em Vídeo";
+    openYtModal(vid, t, a.href);
+  });
+
+  // =========================================================================
+  // MODO CARDS SPATIAL + FILTROS (em todas as paginas de tabela)
+  // =========================================================================
+  const corpo = document.getElementById("corpo");
+  const tabela = corpo ? corpo.closest("table") : null;
+  if (corpo && tabela) {
+    const linhas = [...corpo.querySelectorAll("tr")];
+    const itens = linhas.map(tr => {
+      const vidA = tr.querySelector("td.video a");
+      const vidUrl = vidA ? vidA.href : "";
+      const vidId = vidUrl ? extractYtId(vidUrl) : "";
+      const vidTitle = vidA ? (vidA.getAttribute("title") || vidA.querySelector(".titulo-video")?.textContent || "Tutorial") : "";
+      const imgEl = tr.querySelector("td.thumb img");
+      const imgSrc = imgEl ? imgEl.getAttribute("src") : "";
+      const nomeA = tr.querySelector("td:nth-child(3) a");
+      const nome = nomeA ? nomeA.textContent.trim() : "";
+      const url = nomeA ? nomeA.href : "";
+      const descEl = tr.querySelector("td.desc");
+      const descHtml = descEl ? descEl.innerHTML : "";
+      const pastaEl = tr.querySelector("td.pasta");
+      const pasta = pastaEl ? pastaEl.textContent.trim() : "";
+      const busca = (tr.dataset.busca || (nome + " " + pasta)).toLowerCase();
+      return { tr, vidId, vidUrl, vidTitle, imgSrc, nome, url, descHtml, pasta, busca };
+    });
+
+    let filtro = "all"; // all | video | fav
+    let view = "cards";
+    try {
+      const saved = localStorage.getItem(VIEW_KEY);
+      if (saved === "table" || saved === "cards") view = saved;
+    } catch {}
+
+    const bar = document.createElement("div");
+    bar.className = "aether-bar";
+    bar.innerHTML = `
+      <div class="aether-pills">
+        <button type="button" class="aether-pill on" data-f="all">Todos (${itens.length})</button>
+        <button type="button" class="aether-pill" data-f="video">▶ Com vídeo (${itens.filter(i => i.vidId).length})</button>
+        <button type="button" class="aether-pill" data-f="fav" id="aetherFavPill">★ Favoritos</button>
+      </div>
+      <div class="aether-views">
+        <button type="button" class="aether-vbtn ${view === "cards" ? "on" : ""}" data-v="cards">▦ Cards</button>
+        <button type="button" class="aether-vbtn ${view === "table" ? "on" : ""}" data-v="table">☰ Tabela</button>
+      </div>
+    `;
+    tabela.before(bar);
+
+    const grid = document.createElement("div");
+    grid.className = "aether-cards";
+    tabela.after(grid);
+
+    const buscaInput = document.querySelector(".busca");
+    const contagemEl = document.getElementById("contagem");
+
+    function applyFilterAndRender() {
+      const termo = (buscaInput ? buscaInput.value : "").toLowerCase().trim();
+      let vis = 0;
+      const visItems = [];
+      for (const it of itens) {
+        const matchTermo = !termo || it.busca.includes(termo);
+        const matchFiltro =
+          filtro === "all" ||
+          (filtro === "video" && !!it.vidId) ||
+          (filtro === "fav" && favs.has(it.url));
+        const show = matchTermo && matchFiltro;
+        it.tr.style.display = show ? "" : "none";
+        if (show) {
+          vis++;
+          visItems.push(it);
+        }
+      }
+      if (contagemEl) contagemEl.textContent = vis + (vis === 1 ? " link" : " links");
+
+      const favCount = itens.filter(i => favs.has(i.url)).length;
+      const favPill = document.getElementById("aetherFavPill");
+      if (favPill) favPill.textContent = `★ Favoritos (${favCount})`;
+
+      if (view === "cards") {
+        tabela.style.display = "none";
+        grid.style.display = "grid";
+        grid.innerHTML = visItems.length
+          ? visItems.map(it => {
+              const isFav = favs.has(it.url);
+              return `
+                <article class="aether-card">
+                  <div class="aether-media">
+                    ${it.imgSrc
+                      ? `<a href="${E(it.url)}" target="_blank" rel="noopener"><img src="${E(it.imgSrc)}" loading="lazy" alt=""></a>`
+                      : `<div class="aether-media-empty">${E(it.nome)}</div>`}
+                    <button type="button" class="aether-fav-btn ${isFav ? "on" : ""}" data-fav="${E(it.url)}" title="Favoritar">${isFav ? "★" : "☆"}</button>
+                    ${it.vidId
+                      ? `<button type="button" class="aether-play-badge" data-yt="${E(it.vidId)}" data-yttitle="${E(it.vidTitle)}" data-yturl="${E(it.vidUrl)}">▶ Assistir Tutorial</button>`
+                      : ""}
+                  </div>
+                  <div class="aether-body">
+                    <a class="aether-title" href="${E(it.url)}" target="_blank" rel="noopener">${E(it.nome)}</a>
+                    <div class="aether-desc">${it.descHtml}</div>
+                    <div class="aether-foot">
+                      <span class="aether-pasta" title="${E(it.pasta)}">${E(it.pasta)}</span>
+                      <div class="aether-acts">
+                        ${it.vidId ? `<button type="button" class="aether-act" data-yt="${E(it.vidId)}" data-yttitle="${E(it.vidTitle)}" data-yturl="${E(it.vidUrl)}">▶ Vídeo</button>` : ""}
+                        <a class="aether-act" href="${E(it.url)}" target="_blank" rel="noopener">Abrir ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")
+          : `<div class="aether-cmd-empty" style="grid-column:1/-1">Nenhum link encontrado com esse filtro.</div>`;
+      } else {
+        tabela.style.display = "";
+        grid.style.display = "none";
+      }
+    }
+
+    bar.addEventListener("click", e => {
+      const p = e.target.closest(".aether-pill");
+      if (p) {
+        filtro = p.dataset.f;
+        bar.querySelectorAll(".aether-pill").forEach(b => b.classList.toggle("on", b === p));
+        applyFilterAndRender();
+        return;
+      }
+      const v = e.target.closest(".aether-vbtn");
+      if (v) {
+        view = v.dataset.v;
+        try { localStorage.setItem(VIEW_KEY, view); } catch {}
+        bar.querySelectorAll(".aether-vbtn").forEach(b => b.classList.toggle("on", b === v));
+        applyFilterAndRender();
+      }
+    });
+
+    grid.addEventListener("click", e => {
+      const favBtn = e.target.closest("[data-fav]");
+      if (favBtn) {
+        const u = favBtn.dataset.fav;
+        if (favs.has(u)) favs.delete(u);
+        else favs.add(u);
+        saveFavs();
+        applyFilterAndRender();
+        return;
+      }
+      const ytBtn = e.target.closest("[data-yt]");
+      if (ytBtn) {
+        openYtModal(ytBtn.dataset.yt, ytBtn.dataset.yttitle, ytBtn.dataset.yturl);
+      }
+    });
+
+    if (buscaInput) {
+      buscaInput.removeAttribute("oninput");
+      buscaInput.addEventListener("input", applyFilterAndRender);
+    }
+
+    applyFilterAndRender();
+  }
+
+  // =========================================================================
+  // SPOTLIGHT COMMAND PALETTE (CTRL+K) — busca global em todas as paginas
+  // =========================================================================
+  const cmdOv = document.createElement("div");
+  cmdOv.className = "aether-cmd-ov";
+  cmdOv.innerHTML = `
+    <div class="aether-cmd" role="dialog" aria-modal="true" aria-label="Busca rápida">
+      <input class="aether-cmd-in" id="aetherCmdIn" type="text" placeholder="✦ Buscar em todos os links (nome, descrição, categoria)…" autocomplete="off">
+      <div class="aether-cmd-list" id="aetherCmdList"></div>
+    </div>
+  `;
+  document.body.appendChild(cmdOv);
+
+  const cmdIn = document.getElementById("aetherCmdIn");
+  const cmdList = document.getElementById("aetherCmdList");
+  let allDados = null;
+
+  async function ensureDados() {
+    if (allDados) return allDados;
+    if (typeof LISTA !== "undefined" && Array.isArray(LISTA)) {
+      allDados = LISTA;
+      return allDados;
+    }
+    try {
+      const r = await fetch(raiz + "dados.json");
+      if (r.ok) {
+        allDados = await r.json();
+        return allDados;
+      }
+    } catch {}
+    allDados = [];
+    return allDados;
+  }
+
+  function renderCmd(term) {
+    const q = (term || "").toLowerCase().trim();
+    const list = allDados || [];
+    const hits = q
+      ? list.filter(d => (d.nome + " " + d.desc + " " + d.cat).toLowerCase().includes(q)).slice(0, 30)
+      : list.slice(-12).reverse();
+    if (!hits.length) {
+      cmdList.innerHTML = `<div class="aether-cmd-empty">${list.length ? "Nenhum resultado para essa busca." : "Abra pelo GitHub Pages ou na página inicial para busca global."}</div>`;
+      return;
+    }
+    cmdList.innerHTML = hits.map(d => `
+      <div class="aether-cmd-item">
+        <div class="aether-cmd-info">
+          <a class="aether-cmd-name" href="${E(d.url)}" target="_blank" rel="noopener">${E(d.nome)}</a>
+          <div class="aether-cmd-sub">${E(d.cat)} · ${E(d.desc)}</div>
+        </div>
+        <div class="aether-acts">
+          ${d.video ? `<button type="button" class="aether-act" data-cmdyt="${E(d.video)}" data-cmdtitle="${E(d.nome)}">▶ Vídeo</button>` : ""}
+          <a class="aether-act" href="${E(d.url)}" target="_blank" rel="noopener">Abrir ↗</a>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function openCmd() {
+    cmdOv.classList.add("open");
+    cmdIn.value = "";
+    cmdIn.focus();
+    await ensureDados();
+    renderCmd("");
+  }
+  function closeCmd() {
+    cmdOv.classList.remove("open");
+  }
+
+  document.getElementById("aetherCmdOpen").onclick = openCmd;
+  cmdOv.addEventListener("click", e => {
+    if (e.target === cmdOv) closeCmd();
+  });
+  cmdIn.addEventListener("input", () => renderCmd(cmdIn.value));
+  cmdList.addEventListener("click", e => {
+    const btn = e.target.closest("[data-cmdyt]");
+    if (btn) {
+      closeCmd();
+      openYtModal(btn.dataset.cmdyt, btn.dataset.cmdtitle, "https://www.youtube.com/watch?v=" + btn.dataset.cmdyt);
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdOv.classList.contains("open")) closeCmd();
+      else openCmd();
+    } else if (e.key === "Escape") {
+      if (ytModal.classList.contains("open")) closeYtModal();
+      else if (cmdOv.classList.contains("open")) closeCmd();
+    }
+  });
 })();
