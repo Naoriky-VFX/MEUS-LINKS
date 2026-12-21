@@ -123,7 +123,7 @@
         const gridRec = document.createElement("div");
         gridRec.className = "aether-cards";
         gridRec.innerHTML = recentes.map(it => `
-          <article class="aether-card">
+          <article class="aether-card ${it.video ? "has-video" : ""}">
             <div class="aether-media">
               ${it.img
                 ? `<a href="${E(it.url)}" target="_blank" rel="noopener"><img src="${raiz}img/${E(it.img)}" loading="lazy" alt=""></a>`
@@ -160,33 +160,41 @@
   }
 
   // =========================================================================
-  // MODAL PLAYER YOUTUBE (IFRAME) — funciona em HTTPS no GitHub Pages
+  // JANELA FLUTUANTE PLAYER YOUTUBE (IFRAME) — menor, arrastavel, redimensionavel e maximizavel
   // =========================================================================
   const ytModal = document.createElement("div");
   ytModal.className = "aether-modal";
   ytModal.innerHTML = `
-    <div class="aether-yt-box" role="dialog" aria-modal="true" aria-label="Player de vídeo">
-      <div class="aether-yt-head">
+    <div class="aether-yt-box" id="aetherYtBox" role="dialog" aria-modal="false" aria-label="Player de vídeo">
+      <div class="aether-yt-head" id="aetherYtHead" title="Arraste para mover · Duplo clique para maximizar">
         <div class="aether-yt-title" id="aetherYtTitle">Tutorial em Vídeo</div>
         <div class="aether-yt-acts">
-          <a class="aether-yt-ext" id="aetherYtExt" href="#" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
-          <button class="aether-yt-close" id="aetherYtClose" type="button" aria-label="Fechar">✕</button>
+          <a class="aether-yt-ext" id="aetherYtExt" href="#" target="_blank" rel="noopener">YouTube ↗</a>
+          <button class="aether-yt-btn" id="aetherYtSize" type="button" title="Aumentar / Reduzir janela">⤢</button>
+          <button class="aether-yt-btn" id="aetherYtMax" type="button" title="Maximizar / Restaurar">⛶</button>
+          <button class="aether-yt-close" id="aetherYtClose" type="button" aria-label="Fechar" title="Fechar (Esc)">✕</button>
         </div>
       </div>
       <div class="aether-yt-frame">
         <iframe id="aetherYtIframe" src="" title="YouTube tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <div class="aether-yt-note" id="aetherYtNote">
-        Você está abrindo o arquivo direto do disco (<code>file://</code>). No GitHub Pages (HTTPS) o player toca normalmente aqui dentro; localmente, use o botão <b>Abrir no YouTube ↗</b> acima se o YouTube bloquear o embed.
+        Você está abrindo o arquivo direto do disco (<code>file://</code>). No GitHub Pages (HTTPS) o player toca normalmente aqui dentro; localmente, use o botão <b>YouTube ↗</b> acima se o YouTube bloquear o embed.
       </div>
+      <div class="aether-yt-resize" id="aetherYtResize" title="Arraste para redimensionar"></div>
     </div>
   `;
   document.body.appendChild(ytModal);
 
+  const ytBox = document.getElementById("aetherYtBox");
+  const ytHead = document.getElementById("aetherYtHead");
   const ytIframe = document.getElementById("aetherYtIframe");
   const ytTitle = document.getElementById("aetherYtTitle");
   const ytExt = document.getElementById("aetherYtExt");
   const ytNote = document.getElementById("aetherYtNote");
+  const ytSizeBtn = document.getElementById("aetherYtSize");
+  const ytMaxBtn = document.getElementById("aetherYtMax");
+  const ytResizeHandle = document.getElementById("aetherYtResize");
 
   function extractYtId(url) {
     try {
@@ -204,22 +212,111 @@
     return null;
   }
 
+  function resetYtWinPos() {
+    ytBox.style.left = "";
+    ytBox.style.top = "";
+    ytBox.style.right = "";
+    ytBox.style.bottom = "";
+    ytBox.style.width = "";
+  }
+
   function openYtModal(videoId, title, originalUrl) {
     ytTitle.textContent = title || "Vídeo Tutorial";
     ytExt.href = originalUrl || ("https://www.youtube.com/watch?v=" + videoId);
     ytIframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0";
     ytNote.style.display = location.protocol === "file:" ? "block" : "none";
+    ytModal.classList.remove("is-max");
+    ytMaxBtn.textContent = "⛶";
     ytModal.classList.add("open");
   }
 
   function closeYtModal() {
-    ytModal.classList.remove("open");
+    ytModal.classList.remove("open", "is-max", "is-med");
+    resetYtWinPos();
     ytIframe.src = "";
   }
 
+  function toggleMaxYt() {
+    const maxed = ytModal.classList.toggle("is-max");
+    ytModal.classList.remove("is-med");
+    ytMaxBtn.textContent = maxed ? "❐" : "⛶";
+    ytMaxBtn.title = maxed ? "Restaurar janela menor" : "Maximizar";
+  }
+
+  ytSizeBtn.onclick = () => {
+    ytModal.classList.remove("is-max");
+    ytMaxBtn.textContent = "⛶";
+    ytBox.style.width = "";
+    const med = ytModal.classList.toggle("is-med");
+    ytSizeBtn.title = med ? "Voltar para janela menor" : "Aumentar janela";
+  };
+  ytMaxBtn.onclick = toggleMaxYt;
+  ytHead.ondblclick = e => {
+    if (e.target.closest("button, a")) return;
+    toggleMaxYt();
+  };
+
+  // Arrastar janela pela barra de titulo
+  ytHead.addEventListener("pointerdown", e => {
+    if (e.target.closest("button, a") || ytModal.classList.contains("is-max")) return;
+    e.preventDefault();
+    const rect = ytBox.getBoundingClientRect();
+    const ox = e.clientX - rect.left;
+    const oy = e.clientY - rect.top;
+    ytBox.style.left = rect.left + "px";
+    ytBox.style.top = rect.top + "px";
+    ytBox.style.right = "auto";
+    ytBox.style.bottom = "auto";
+    ytBox.classList.add("dragging");
+
+    const onMove = ev => {
+      const maxX = Math.max(0, window.innerWidth - ytBox.offsetWidth);
+      const maxY = Math.max(0, window.innerHeight - 48);
+      const nx = Math.min(Math.max(0, ev.clientX - ox), maxX);
+      const ny = Math.min(Math.max(0, ev.clientY - oy), maxY);
+      ytBox.style.left = nx + "px";
+      ytBox.style.top = ny + "px";
+    };
+    const onUp = () => {
+      ytBox.classList.remove("dragging");
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  });
+
+  // Redimensionar janela pelo canto inferior direito
+  ytResizeHandle.addEventListener("pointerdown", e => {
+    if (ytModal.classList.contains("is-max")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const rect = ytBox.getBoundingClientRect();
+    const startX = e.clientX;
+    const startW = rect.width;
+    ytBox.style.left = rect.left + "px";
+    ytBox.style.top = rect.top + "px";
+    ytBox.style.right = "auto";
+    ytBox.style.bottom = "auto";
+    ytModal.classList.remove("is-med");
+    ytBox.classList.add("dragging");
+
+    const onMove = ev => {
+      const nw = Math.min(Math.max(320, startW + (ev.clientX - startX)), window.innerWidth - 20);
+      ytBox.style.width = nw + "px";
+    };
+    const onUp = () => {
+      ytBox.classList.remove("dragging");
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  });
+
   document.getElementById("aetherYtClose").onclick = closeYtModal;
   ytModal.addEventListener("click", e => {
-    if (e.target === ytModal) closeYtModal();
+    if (e.target === ytModal && ytModal.classList.contains("is-max")) closeYtModal();
   });
 
   // Intercepta qualquer clique em link de vídeo do YouTube no site
@@ -318,7 +415,7 @@
           ? visItems.map(it => {
               const isFav = favs.has(it.url);
               return `
-                <article class="aether-card">
+                <article class="aether-card ${it.vidId ? "has-video" : ""}">
                   <div class="aether-media">
                     ${it.imgSrc
                       ? `<a href="${E(it.url)}" target="_blank" rel="noopener"><img src="${E(it.imgSrc)}" loading="lazy" alt=""></a>`
