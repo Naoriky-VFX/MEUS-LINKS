@@ -28,7 +28,7 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
   - **Ports & mods de jogos** (`27 links · 2 pastas`): dividido em `Ports & Recompilações` (16) e `Builds, Mods & Ferramentas` (11 — inclui `Optiscaler-Client` trazido de Software).
   - **IA** (`206 links · 12 pastas`): `IA local` dividido em `IA local · LLMs & Chat` (22) e `IA local · Imagem & Vídeo` (24); `morluto/rea` movido para `IA · Engenharia reversa` e `Kc1t/fish-audio-voice-agents` movido para `IA · Voz & áudio`.
   - **Windows & software** (`23 links`): limpo de itens de consoles/jogos.
-- **IA · Geradores de Vídeo (`ia/video`, 13 links) vs Geradores de Imagem & ComfyUI (`ia/imagem-video`, 13 links):** separados em categorias próprias; adicionados `lllyasviel/FramePack` e `lcy362/agnes-video-generator` (e atualizado `Anil-matcha/Open-Generative-AI`) com tutoriais em **PT-BR + EN**.
+- **IA · Geradores de Vídeo (`ia/video`, 14 links) vs Geradores de Imagem & ComfyUI (`ia/imagem-video`, 13 links):** separados em categorias próprias; adicionados `lllyasviel/FramePack`, `lcy362/agnes-video-generator` e `Yuan-ManX/ComfyUI-AniSora` (e atualizado `Anil-matcha/Open-Generative-AI`) com tutoriais em **PT-BR + EN**.
 - **Consoles · PS5 Homebrews & Ferramentas** (`consoles/ps5-homebrews`, 3 → 4 links): adicionado **Prospero Store** (`prosperostore.net`), com print e vídeo tutorial em PT-BR (`tkZI3RZPFJU`).
 - Contadores conferidos (`conferir_contadores.py` = OK), menu lateral regenerado (`dashboard.mjs`) e rodapés atualizados para 27/12/2026.
 
