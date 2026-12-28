@@ -173,7 +173,7 @@ window.MAPA = [
    {
     "nome": "Canais",
     "href": "ia/canal/index.html",
-    "num": "13 canais"
+    "num": "14 canais"
    }
   ]
  },

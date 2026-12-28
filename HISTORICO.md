@@ -19,8 +19,9 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
   - `deepbeepmeep/WanGP`, com print e vídeo tutorial em PT-BR (`bCLfaKFcvoU`).
   - `mcmonkeyprojects/SwarmUI`, com print e vídeo tutorial em PT-BR (`GeCoNiSk4Vc`).
   - `madebyollin/taehv`, sem vídeo dedicado — exibindo demo ilustrativa (`madebyollin__taehv.gif`) na coluna de vídeo conforme regra do dono.
-- **IA · Canais** (`ia/canal`, 11 → 13 canais):
+- **IA · Canais** (`ia/canal`, 11 → 14 canais):
   - **FutuTek** (`youtube.com/@FutuTek/videos`), com os vídeos *How to Use the LTX 2.5 All-In-One Workflow in ComfyUI* (`v1zOJa95Bo4`) e *How to Make MiniMax H3 30% Faster Than LTX 2.3!* (`QJUoYEpeVYA`) e o link da pasta no Google Drive com os arquivos do tutorial.
+  - **AxiomGraph** (`youtube.com/@AxiomGraph`), com a playlist *WanGP Tutorials*, `deepbeepmeep/WanGP` e os vídeos `ZuwFysmTdJY` e `FMo9oN2EAvE`.
   - **AI Search** (`youtube.com/@theAIsearch/videos`), com o vídeo *Make AI videos with talking + pose + reference control. MultiTalk & VACE tutorial* (`FMo9oN2EAvE`) + links extras `deepbeepmeep/WanGP` e `meigen-ai.github.io/multi-talk/`.
 - Ignorados: `Naoriky-VFX` (perfil próprio), `dinbtechit/vscode-theme` (já salvo) e `tcflying/Wan2GP` (fork duplicado com 2★ de `deepbeepmeep/WanGP`).
 - **Reorganização geral de categorias (351 links preservados, zero perda):**
