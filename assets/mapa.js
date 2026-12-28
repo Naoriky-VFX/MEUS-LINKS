@@ -103,7 +103,7 @@ window.MAPA = [
  {
   "nome": "IA",
   "href": "ia/index.html",
-  "num": "212 links · 13 pastas",
+  "num": "222 links · 13 pastas",
   "itens": [
    {
     "nome": "Terminal / CLI",
@@ -133,17 +133,17 @@ window.MAPA = [
    {
     "nome": "IA local · LLMs & Chat",
     "href": "ia/local/index.html",
-    "num": "22 links"
+    "num": "23 links"
    },
    {
     "nome": "Geradores de Vídeo",
     "href": "ia/video/index.html",
-    "num": "14 links"
+    "num": "19 links"
    },
    {
     "nome": "Geradores de Imagem & ComfyUI",
     "href": "ia/imagem-video/index.html",
-    "num": "13 links"
+    "num": "17 links"
    },
    {
     "nome": "Painel de APIs",
@@ -202,4 +202,4 @@ window.MAPA = [
   "itens": []
  }
 ];
-window.MAPA_TOTAL = 355;
+window.MAPA_TOTAL = 365;

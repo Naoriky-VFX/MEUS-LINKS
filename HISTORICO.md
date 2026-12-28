@@ -30,6 +30,10 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
   - **Windows & software** (`23 links`): limpo de itens de consoles/jogos.
 - **IA · Geradores de Vídeo (`ia/video`, 14 links) vs Geradores de Imagem & ComfyUI (`ia/imagem-video`, 13 links):** separados em categorias próprias; adicionados `lllyasviel/FramePack`, `lcy362/agnes-video-generator` e `Yuan-ManX/ComfyUI-AniSora` (e atualizado `Anil-matcha/Open-Generative-AI`) com tutoriais em **PT-BR + EN**.
 - **Consoles · PS5 Homebrews & Ferramentas** (`consoles/ps5-homebrews`, 3 → 4 links): adicionado **Prospero Store** (`prosperostore.net`), com print e vídeo tutorial em PT-BR (`tkZI3RZPFJU`).
+- **+10 repos de IA (lote de vídeo, ComfyUI e Pinokio):**
+  - **IA · Geradores de Vídeo** (`ia/video`, 14 → 19 links): `heygen-com/hyperframes` (com tutorial EN), `HarisUmer/vedGen`, `shijue-aid/aid-studio`, `SDSmirnov/AI-Story-To-Movie` e `danielrosehill/AI-Video-Tools` (os 4 sem vídeo com imagem ilustrativa).
+  - **IA · Geradores de Imagem & ComfyUI** (`ia/imagem-video`, 13 → 17 links): `lllyasviel/stable-diffusion-webui-forge` (PT-BR + EN), `city96/ComfyUI-GGUF` (PT-BR + EN), `Kosinkadink/ComfyUI-VideoHelperSuite` (EN) e `kijai/ComfyUI-KJNodes` (EN).
+  - **IA · IA local (LLMs & Chat)** (`ia/local`, 22 → 23 links): `pinokiocomputer/pinokio` (com tutorial PT-BR).
 - Contadores conferidos (`conferir_contadores.py` = OK), menu lateral regenerado (`dashboard.mjs`) e rodapés atualizados para 27/12/2026.
 
 ---
