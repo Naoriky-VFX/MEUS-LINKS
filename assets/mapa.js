@@ -2,7 +2,7 @@ window.MAPA = [
  {
   "nome": "Consoles",
   "href": "consoles/index.html",
-  "num": "24 links · 6 pastas",
+  "num": "30 links · 6 pastas",
   "itens": [
    {
     "nome": "Nintendo Switch",
@@ -22,7 +22,7 @@ window.MAPA = [
    {
     "nome": "PlayStation 5",
     "href": "consoles/playstation-5/index.html",
-    "num": "5 links"
+    "num": "11 links"
    },
    {
     "nome": "PS Vita",
@@ -103,7 +103,7 @@ window.MAPA = [
  {
   "nome": "IA",
   "href": "ia/index.html",
-  "num": "206 links · 11 pastas",
+  "num": "209 links · 11 pastas",
   "itens": [
    {
     "nome": "Terminal / CLI",
@@ -133,7 +133,7 @@ window.MAPA = [
    {
     "nome": "IA local",
     "href": "ia/local/index.html",
-    "num": "43 links"
+    "num": "46 links"
    },
    {
     "nome": "Painel de APIs",
@@ -158,7 +158,7 @@ window.MAPA = [
    {
     "nome": "Canais",
     "href": "ia/canal/index.html",
-    "num": "11 canais"
+    "num": "13 canais"
    }
   ]
  },
@@ -181,4 +181,4 @@ window.MAPA = [
   "itens": []
  }
 ];
-window.MAPA_TOTAL = 364;
+window.MAPA_TOTAL = 351;

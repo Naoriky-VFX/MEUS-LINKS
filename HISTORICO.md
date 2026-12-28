@@ -4,6 +4,29 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
 
 ---
 
+## 27/12/2026 — abas do GitHub abertas no Firefox (3 monitores)
+
+### O que mudou
+
+- **Consoles · PlayStation 5** (`consoles/playstation-5`, 5 → 11 links):
+  - `BreadJS/elnino` (+ link de perfil `@BreadJS`), com print e vídeo tutorial em PT-BR (`S8Tx7EwxmkE`).
+  - `eymenhuda/elnino-autoloader`, com card e vídeo tutorial em PT-BR (`_F7Szfcyg-Y`).
+  - `Fenix46/kstuff-ng-14.xx` (+ link de perfil `@Fenix46`), com card e vídeo tutorial em PT-BR (`wu-jZ85pi2I`).
+  - `Fenix46/ShadowMountPlus-14.23` (+ link de perfil `@Fenix46`), com card e vídeo tutorial (`QO78RxOLmtY`).
+  - `D3ATHLY/blackbox`, com demo GIF e vídeo tutorial em PT-BR (`GfKrwemRIF4`).
+  - `mihawk-99/PS5_Mariachii`, com print e vídeo tutorial em PT-BR (`wDjrKfQK8GE`).
+- **IA · IA local** (`ia/local`, 43 → 46 links):
+  - `deepbeepmeep/WanGP`, com print e vídeo tutorial em PT-BR (`bCLfaKFcvoU`).
+  - `mcmonkeyprojects/SwarmUI`, com print e vídeo tutorial em PT-BR (`GeCoNiSk4Vc`).
+  - `madebyollin/taehv`, sem vídeo dedicado — exibindo demo ilustrativa (`madebyollin__taehv.gif`) na coluna de vídeo conforme regra do dono.
+- **IA · Canais** (`ia/canal`, 11 → 13 canais):
+  - **FutuTek** (`youtube.com/@FutuTek/videos`), com os vídeos *How to Use the LTX 2.5 All-In-One Workflow in ComfyUI* (`v1zOJa95Bo4`) e *How to Make MiniMax H3 30% Faster Than LTX 2.3!* (`QJUoYEpeVYA`) e o link da pasta no Google Drive com os arquivos do tutorial.
+  - **AI Search** (`youtube.com/@theAIsearch/videos`), com o vídeo *Make AI videos with talking + pose + reference control. MultiTalk & VACE tutorial* (`FMo9oN2EAvE`) + links extras `deepbeepmeep/WanGP` e `meigen-ai.github.io/multi-talk/`.
+- Ignorados: `Naoriky-VFX` (perfil próprio), `dinbtechit/vscode-theme` (já salvo) e `tcflying/Wan2GP` (fork duplicado com 2★ de `deepbeepmeep/WanGP`).
+- Contadores conferidos (`conferir_contadores.py` = OK), menu lateral regenerado (`dashboard.mjs`) e rodapés atualizados para 27/12/2026.
+
+---
+
 ## 21/12/2026 — abas do GitHub abertas no Firefox
 
 ### O que mudou
