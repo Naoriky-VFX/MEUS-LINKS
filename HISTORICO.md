@@ -19,8 +19,9 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
   - `deepbeepmeep/WanGP`, com print e vídeo tutorial em PT-BR (`bCLfaKFcvoU`).
   - `mcmonkeyprojects/SwarmUI`, com print e vídeo tutorial em PT-BR (`GeCoNiSk4Vc`).
   - `madebyollin/taehv`, sem vídeo dedicado — exibindo demo ilustrativa (`madebyollin__taehv.gif`) na coluna de vídeo conforme regra do dono.
-- **IA · Canais** (`ia/canal`, 11 → 16 canais):
+- **IA · Canais** (`ia/canal`, 11 → 17 canais):
   - **FutuTek** (`youtube.com/@FutuTek/videos`), com os vídeos *How to Use the LTX 2.5 All-In-One Workflow in ComfyUI* (`v1zOJa95Bo4`) e *How to Make MiniMax H3 30% Faster Than LTX 2.3!* (`QJUoYEpeVYA`) e o link da pasta no Google Drive com os arquivos do tutorial.
+  - **Index-AniSora (Bilibili)**, com os 4 showcases oficiais no Bilibili, Hugging Face, ComfyUI-AniSora e 3 vídeos de testes/tutoriais.
   - **pixaroma** (`youtube.com/@pixaroma`), com a playlist *ComfyUI Tutorial Series*, `Comfy-Org/ComfyUI` e os 4 primeiros episódios na grade.
   - **SECourses** (`youtube.com/@SECourses`), com a playlist *SwarmUI Tutorials*, `mcmonkeyprojects/SwarmUI` e 4 vídeos na grade.
   - **AxiomGraph** (`youtube.com/@AxiomGraph`), com a playlist *WanGP Tutorials*, `deepbeepmeep/WanGP` e os vídeos `ZuwFysmTdJY` e `FMo9oN2EAvE`.
