@@ -2,7 +2,7 @@ window.MAPA = [
  {
   "nome": "Consoles",
   "href": "consoles/index.html",
-  "num": "32 links · 6 pastas",
+  "num": "33 links · 6 pastas",
   "itens": [
    {
     "nome": "PS5 · Jailbreak & Payloads",
@@ -12,7 +12,7 @@ window.MAPA = [
    {
     "nome": "PS5 · Homebrews & Ferramentas",
     "href": "consoles/ps5-homebrews/index.html",
-    "num": "3 links"
+    "num": "4 links"
    },
    {
     "nome": "Emuladores",
@@ -103,7 +103,7 @@ window.MAPA = [
  {
   "nome": "IA",
   "href": "ia/index.html",
-  "num": "209 links · 12 pastas",
+  "num": "211 links · 13 pastas",
   "itens": [
    {
     "nome": "Terminal / CLI",
@@ -136,9 +136,14 @@ window.MAPA = [
     "num": "22 links"
    },
    {
-    "nome": "IA local · Imagem & Vídeo",
+    "nome": "Geradores de Vídeo",
+    "href": "ia/video/index.html",
+    "num": "13 links"
+   },
+   {
+    "nome": "Geradores de Imagem & ComfyUI",
     "href": "ia/imagem-video/index.html",
-    "num": "24 links"
+    "num": "13 links"
    },
    {
     "nome": "Painel de APIs",
@@ -197,4 +202,4 @@ window.MAPA = [
   "itens": []
  }
 ];
-window.MAPA_TOTAL = 351;
+window.MAPA_TOTAL = 354;
