@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ComfyUI &amp; Custom Nodes - Links</title><style>
+:root{--fundo:#0b0710;--card:#160f22;--card2:#1d1429;--borda:#3a2f4e;--texto:#f4f0ff;--suave:#9a8bb5;--roxo:#a855f7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1145 0,#0b0710 60%);
+color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 20px 64px}
+.wrap{max-width:1180px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;color:var(--suave)}
+.voltar{display:inline-block;margin-bottom:18px;color:var(--roxo);text-decoration:none;font-weight:700;font-size:.9rem}
+.voltar:hover{text-decoration:underline}
+.categorias{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:26px}
+.categoria{display:block;background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:20px;
+text-decoration:none;color:var(--texto);transition:.15s}
+.categoria:hover{border-color:var(--roxo);background:var(--card2)}
+.categoria h2{margin:0 0 6px;font-size:1.05rem}
+.categoria p{margin:0;color:var(--suave);font-size:.84rem}
+.categoria .num{margin-top:12px;font-size:.78rem;color:var(--roxo);font-weight:800}
+.destaque-area{margin-top:26px;padding-top:20px;border-top:1px dashed var(--borda);display:flex;flex-direction:column;gap:10px;max-width:300px}
+.destaque-rotulo{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+.categoria.destaque{border-color:var(--roxo);box-shadow:0 0 0 1px rgba(168,85,247,.45),0 0 22px rgba(168,85,247,.18)}
+.categoria.destaque:hover{background:#241534}
+.busca{width:100%;margin-top:18px;padding:13px 16px;border-radius:12px;border:1px solid var(--borda);
+background:#120c1c;color:var(--texto);font-size:.95rem}
+.busca:focus{outline:none;border-color:var(--roxo)}
+.contagem{margin-top:10px;font-size:.8rem;color:var(--suave)}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--card);border:1px solid var(--borda);
+border-radius:14px;overflow:hidden}
+th{text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);
+padding:12px 14px;background:#1a1126;border-bottom:1px solid var(--borda);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid #241a33;font-size:.88rem;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#1b1228}
+td a{color:var(--texto);text-decoration:none;font-family:ui-monospace,Consolas,monospace;font-weight:600}
+td a:hover{color:var(--roxo);text-decoration:underline}
+td.desc{color:#cfc3e6}
+td.pasta{color:#6b5d85;font-size:.72rem;font-family:ui-monospace,Consolas,monospace}
+td.thumb{width:180px}
+td.thumb img{width:160px;border-radius:8px;border:1px solid var(--borda);display:block;background:#0e0916}
+td.thumb a:hover img{border-color:var(--roxo)}
+td.video{width:170px}
+td.video img{width:150px;border-radius:8px;border:1px solid var(--borda);display:block}
+td.video a{text-decoration:none}
+td.video a:hover img{border-color:var(--roxo)}
+.titulo-video{display:block;margin-top:4px;font-size:.68rem;color:var(--suave);line-height:1.25;
+font-family:system-ui,sans-serif;font-weight:500}
+.sem-img{color:#4d4266;font-size:.72rem}
+footer{margin-top:40px;color:#5d5175;font-size:.76rem;text-align:center}
+@media (max-width:720px){ td.pasta{display:none} th.col-pasta{display:none} }
+</style><link rel="stylesheet" href="../../assets/dash.css?v=aether5">
+</head>
+<body><div class="wrap">
+<a class="voltar" href="../index.html">← IA</a>
+<header><h1>ComfyUI &amp; Custom Nodes</h1><p>ComfyUI, GGUF, VideoHelperSuite, KJNodes, AniSora, Deno Nodes, ComfyArt e Creativefield.</p></header>
+<input class="busca" placeholder="Procurar por nome, descrição ou pasta…" oninput="filtrar(this.value)">
+<div class="contagem" id="contagem">9 links</div>
+<table><thead><tr><th>Vídeo</th><th>Print</th><th>Projeto</th><th>O que faz</th><th class="col-pasta">Pasta de origem</th></tr></thead>
+<tbody id="corpo"><tr data-busca="comfy-org/comfyui 146.5k★ · imagem e vídeo por nós, rodando local. curado — busca na internet"><td class="video"><a href="https://www.youtube.com/watch?v=Jruf9X7acxY" target="_blank" rel="noopener" title="Comfyui para iniciantes: tudo o que você precisa saber | Um guia defin"><img src="../../img/yt/Jruf9X7acxY.jpg" loading="lazy" alt=""><span class="titulo-video">Comfyui para iniciantes: tudo o que você precisa</span></a></td><td class="thumb"><a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener"><img src="../../img/Comfy-Org__ComfyUI.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">Comfy-Org/ComfyUI</a></td><td class="desc">146.5k★ · imagem e vídeo por nós, rodando local.</td><td class="pasta">curado — busca na internet</td></tr><tr data-busca="jtydhr88/comfyart canvas de design 100% local (estilo figma) ligado no comfyui. curado — busca na internet"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/jtydhr88/ComfyArt" target="_blank" rel="noopener"><img src="../../img/print_jtydhr88__ComfyArt.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/jtydhr88/ComfyArt" target="_blank" rel="noopener">jtydhr88/ComfyArt</a></td><td class="desc">Canvas de design 100% local (estilo Figma) ligado no ComfyUI.</td><td class="pasta">curado — busca na internet</td></tr><tr data-busca="rhymeas/creativefield estúdio criativo de imagem, vídeo e 3d em cima do comfyui. curado — busca na internet"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/rhymeas/Creativefield" target="_blank" rel="noopener"><img src="../../img/print_rhymeas__Creativefield.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/rhymeas/Creativefield" target="_blank" rel="noopener">rhymeas/Creativefield</a></td><td class="desc">Estúdio criativo de imagem, vídeo e 3D em cima do ComfyUI.</td><td class="pasta">curado — busca na internet</td></tr><tr data-busca="nomadoor/comfyui-panorama-stickers nós do comfyui para colocar imagens, vídeos e 3d dentro de um panorama 360°, tirar a foto de qualquer ângulo e devolver o resultado pro lugar — tudo no mesmo workflow. curado — busca na internet"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/nomadoor/ComfyUI-Panorama-Stickers" target="_blank" rel="noopener"><img src="../../img/print_nomadoor__ComfyUI__Panorama__Stickers.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/nomadoor/ComfyUI-Panorama-Stickers" target="_blank" rel="noopener">nomadoor/ComfyUI-Panorama-Stickers</a></td><td class="desc">Nós do ComfyUI para colocar imagens, vídeos e 3D dentro de um panorama 360°, tirar a foto de qualquer ângulo e devolver o resultado pro lugar — tudo no mesmo workflow.</td><td class="pasta">curado — busca na internet</td></tr><tr data-busca="deno2026/comfyui-deno-custom-nodes nodes de comfyui do deno: rtx video super resolution, nvidia vfx (nvvfx), ltx 2.3, wan 2.2 reference video edit, comparador de imagem/vídeo e helpers de workflow. curado — busca na internet"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/Deno2026/comfyui-deno-custom-nodes" target="_blank" rel="noopener"><img src="../../img/print_Deno2026__comfyui__deno__custom__nodes.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/Deno2026/comfyui-deno-custom-nodes" target="_blank" rel="noopener">Deno2026/comfyui-deno-custom-nodes</a></td><td class="desc">Nodes de ComfyUI do Deno: RTX Video Super Resolution, NVIDIA VFX (nvvfx), LTX 2.3, Wan 2.2 reference video edit, comparador de imagem/vídeo e helpers de workflow.</td><td class="pasta">curado — busca na internet</td></tr><tr data-busca="city96/comfyui-gguf 4.4k★ · suporte nativo a modelos quantizados gguf no comfyui (roda flux, wan e modelos pesados com menos vram). ia · geradores de imagem &amp; comfyui"><td class="video"><a href="https://www.youtube.com/watch?v=oCPfdDNaeJI" target="_blank" rel="noopener" title="Rode o FLUX em PC Fraco: O Segredo do GGUF + Upscale 4K"><img src="../../img/yt/oCPfdDNaeJI.jpg" loading="lazy" alt=""><span class="titulo-video">[PT-BR] Rode o FLUX em PC Fraco: O Segredo do GGUF + </span></a><a href="https://www.youtube.com/watch?v=4SxAPyQYe2o" target="_blank" rel="noopener" title="Beginner&#x27;s Guide: Understanding GGUF &amp; How to Load GGUF Models in ComfyUI" style="display:block;margin-top:8px"><img src="../../img/yt/4SxAPyQYe2o.jpg" loading="lazy" alt=""><span class="titulo-video">[EN] Beginner&#x27;s Guide: Understanding GGUF &amp; How to</span></a></td><td class="thumb"><a href="https://github.com/city96/ComfyUI-GGUF" target="_blank" rel="noopener"><img src="../../img/city96__ComfyUI-GGUF.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/city96/ComfyUI-GGUF" target="_blank" rel="noopener">city96/ComfyUI-GGUF</a></td><td class="desc">4.4k★ · Suporte nativo a modelos quantizados GGUF no ComfyUI (roda Flux, Wan e modelos pesados com menos VRAM).</td><td class="pasta">IA · Geradores de Imagem &amp; ComfyUI</td></tr><tr data-busca="kosinkadink/comfyui-videohelpersuite 2.0k★ · pacote essencial de nodes de vídeo para comfyui (carregar, combinar, cortar e exportar vídeos/gifs). ia · geradores de imagem &amp; comfyui"><td class="video"><a href="https://www.youtube.com/watch?v=k2EppVtZMlA" target="_blank" rel="noopener" title="Trimming videos in Comfy with VideoHelperSuite"><img src="../../img/yt/k2EppVtZMlA.jpg" loading="lazy" alt=""><span class="titulo-video">Trimming videos in Comfy with VideoHelperSuit</span></a></td><td class="thumb"><a href="https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite" target="_blank" rel="noopener"><img src="../../img/Kosinkadink__ComfyUI-VideoHelperSuite.gif" loading="lazy" alt=""></a></td><td><a href="https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite" target="_blank" rel="noopener">Kosinkadink/ComfyUI-VideoHelperSuite</a></td><td class="desc">2.0k★ · Pacote essencial de nodes de vídeo para ComfyUI (carregar, combinar, cortar e exportar vídeos/GIFs).</td><td class="pasta">IA · Geradores de Imagem &amp; ComfyUI</td></tr><tr data-busca="kijai/comfyui-kjnodes 3.6k★ · coleção de custom nodes utilitários (loops, máscaras, batch e otimizações) para comfyui. ia · geradores de imagem &amp; comfyui"><td class="video"><a href="https://www.youtube.com/watch?v=1x_sYF44-5k" target="_blank" rel="noopener" title="ComfyUI Batch Processing with Loops. ForLoopStart &amp; ForLoopEnd nodes"><img src="../../img/yt/1x_sYF44-5k.jpg" loading="lazy" alt=""><span class="titulo-video">ComfyUI Batch Processing with Loops. ForLoopS</span></a></td><td class="thumb"><a href="https://github.com/kijai/ComfyUI-KJNodes" target="_blank" rel="noopener"><img src="../../img/kijai__ComfyUI-KJNodes.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/kijai/ComfyUI-KJNodes" target="_blank" rel="noopener">kijai/ComfyUI-KJNodes</a></td><td class="desc">3.6k★ · Coleção de custom nodes utilitários (loops, máscaras, batch e otimizações) para ComfyUI.</td><td class="pasta">IA · Geradores de Imagem &amp; ComfyUI</td></tr><tr data-busca="yuan-manx/comfyui-anisora 59★ · nodes do index-anisora no comfyui: geração open-source de vídeos de anime em vários estilos (séries, mangá, vtuber, pvs) rodando local. ia · geradores de vídeo"><td class="video"><a href="https://www.youtube.com/watch?v=Rx0obqSkgkE" target="_blank" rel="noopener" title="How to Create AI Anime Videos for FREE using ComfyUI (Local Setup Tutorial)"><img src="../../img/yt/Rx0obqSkgkE.jpg" loading="lazy" alt=""><span class="titulo-video">[EN] How to Create AI Anime Videos for FREE using </span></a><a href="https://www.youtube.com/watch?v=2AuR1FP57XU" target="_blank" rel="noopener" title="How I Make Crazy AI Videos in Just 4 Steps! - Anisora LOCAL" style="display:block;margin-top:8px"><img src="../../img/yt/2AuR1FP57XU.jpg" loading="lazy" alt=""><span class="titulo-video">[EN] How I Make Crazy AI Videos in Just 4 Steps! -</span></a></td><td class="thumb"><a href="https://github.com/Yuan-ManX/ComfyUI-AniSora" target="_blank" rel="noopener"><img src="../../img/Yuan-ManX__ComfyUI-AniSora.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/Yuan-ManX/ComfyUI-AniSora" target="_blank" rel="noopener">Yuan-ManX/ComfyUI-AniSora</a></td><td class="desc">59★ · Nodes do Index-AniSora no ComfyUI: geração open-source de vídeos de anime em vários estilos (séries, mangá, VTuber, PVs) rodando local.</td><td class="pasta">IA · Geradores de Vídeo</td></tr></tbody></table>
+<footer>ComfyUI &amp; Custom Nodes · links salvos em 27/12/2026</footer>
+</div>
+<script>
+function filtrar(termo) {
+  termo = (termo || '').toLowerCase().trim();
+  let visiveis = 0;
+  document.querySelectorAll('#corpo tr').forEach(tr => {
+    const mostra = !termo || tr.dataset.busca.includes(termo);
+    tr.style.display = mostra ? '' : 'none';
+    if (mostra) visiveis++;
+  });
+  document.getElementById('contagem').textContent =
+    visiveis + (visiveis === 1 ? ' link' : ' links');
+}
+</script>
+<script src="../../assets/mapa.js"></script>
+<script src="../../assets/dash.js?v=aether5" data-raiz="../../"></script>
+</body></html>
