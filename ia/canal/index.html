@@ -69,12 +69,25 @@ text-decoration:none;color:var(--texto);transition:.15s}
 .video-card:hover{border-color:var(--roxo);transform:translateY(-2px)}
 .video-card img{width:100%;border-radius:10px;display:block}
 .video-card span{display:block;margin-top:8px;font-size:.84rem;line-height:1.3}
+
+.filtros-canais{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filtro-btn{background:var(--card);border:1px solid var(--borda);color:var(--suave);font:inherit;font-size:.82rem;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.15s}
+.filtro-btn:hover{border-color:var(--roxo);color:var(--texto)}
+.filtro-btn.on{background:var(--roxo);border-color:var(--roxo);color:#fff}
 </style><link rel="stylesheet" href="../../assets/dash.css?v=aether5">
 </head>
 <body><div class="wrap">
 <a class="voltar" href="../index.html">← IA</a>
 <header><h1>Canais</h1><p>Canais e perfis que ensinam, com os vídeos de cada um.</p></header>
-<div class="canal">
+<input class="busca" id="buscaCanais" placeholder="Procurar canal, ferramenta (ComfyUI, WanGP, Hermes, SwarmUI…) ou vídeo…" oninput="filtrarCanais()">
+<div class="filtros-canais">
+  <button class="filtro-btn on" data-filtro="todos" onclick="setFiltroCanal(this)">Todos (16)</button>
+  <button class="filtro-btn" data-filtro="video" onclick="setFiltroCanal(this)">Vídeo, Imagem &amp; ComfyUI (10)</button>
+  <button class="filtro-btn" data-filtro="agentes" onclick="setFiltroCanal(this)">Agentes &amp; Automação (4)</button>
+  <button class="filtro-btn" data-filtro="ferramentas" onclick="setFiltroCanal(this)">Ferramentas &amp; GitHub (2)</button>
+</div>
+<div class="contagem" id="contagemCanais">16 canais</div>
+<div class="canal" data-grupo="ferramentas">
   <div class="canal-topo">
     <a href="https://getartcraft.com/" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/canal-artcraft.png" loading="lazy" alt="">
@@ -101,7 +114,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
 </div>
 
 
-<div class="canal">
+<div class="canal" data-grupo="agentes">
   <div class="canal-topo">
     <a href="https://github.com/Kc1t" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/canal-kc1t.png" loading="lazy" alt="">
@@ -114,7 +127,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=fbSyFc-izIg" target="_blank" rel="noopener"><img src="../../img/yt/fbSyFc-izIg.jpg" loading="lazy" alt=""><span>Como usar o REA: engenharia reversa com IA de graça</span></a><a class="video-card" href="https://www.youtube.com/watch?v=ujW-e6w3NQA" target="_blank" rel="noopener"><img src="../../img/yt/ujW-e6w3NQA.jpg" loading="lazy" alt=""><span>Como orquestrar agentes de IA com uma skill de graça</span></a><a class="video-card" href="https://www.youtube.com/watch?v=8jvrucR7QCU" target="_blank" rel="noopener"><img src="../../img/yt/8jvrucR7QCU.jpg" loading="lazy" alt=""><span>Pare de usar 1 agente por vez: orquestre agentes de IA</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="ferramentas">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@YouEnsina" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/LsshCim_XAQ.jpg" loading="lazy" alt="">
@@ -127,7 +140,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=LsshCim_XAQ" target="_blank" rel="noopener"><img src="../../img/yt/LsshCim_XAQ.jpg" loading="lazy" alt=""><span>Recriaram o CapCut e liberaram tudo de graça no GitHub</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@joaoernani" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/dyCTYItJV4w.jpg" loading="lazy" alt="">
@@ -140,7 +153,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=dyCTYItJV4w" target="_blank" rel="noopener"><img src="../../img/yt/dyCTYItJV4w.jpg" loading="lazy" alt=""><span>Google Flow Storyboard: a ferramenta grátis que substitui seu roteiro confuso</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@willian.design" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/HkFFRObi35U.jpg" loading="lazy" alt="">
@@ -170,7 +183,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
 </div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@gus_honorato" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/uEKxxL7T7eA.jpg" loading="lazy" alt="">
@@ -183,7 +196,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=uEKxxL7T7eA" target="_blank" rel="noopener"><img src="../../img/yt/uEKxxL7T7eA.jpg" loading="lazy" alt=""><span>Como gerar vídeos com IA local: rápido, fácil, sem ComfyUI (WanGP, MiniMax H3, LTX 2.5)</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="agentes">
   <div class="canal-topo">
     <a href="https://higgsfield.ai/mcp?invite_code=higgsfield-mcp-general-yt-felipeborgesfalaia-BHtBeR&amp;tab=claude" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/GN2tvitzuzw.jpg" loading="lazy" alt="">
@@ -196,7 +209,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=GN2tvitzuzw" target="_blank" rel="noopener"><img src="../../img/yt/GN2tvitzuzw.jpg" loading="lazy" alt=""><span>Hermes Agent do zero: instalando e testando na prática</span></a><a class="video-card" href="https://www.youtube.com/watch?v=77rBw7G3xGA" target="_blank" rel="noopener"><img src="../../img/yt/77rBw7G3xGA.jpg" loading="lazy" alt=""><span>Antigravity /goal foi lançado, e é perfeito!</span></a><a class="video-card" href="https://www.youtube.com/watch?v=hhe7_78C0do" target="_blank" rel="noopener"><img src="../../img/yt/hhe7_78C0do.jpg" loading="lazy" alt=""><span>A melhor forma de criar skills no Antigravity (skills do n8n)</span></a><a class="video-card" href="https://www.youtube.com/watch?v=xorpLd0SzJQ" target="_blank" rel="noopener"><img src="../../img/yt/xorpLd0SzJQ.jpg" loading="lazy" alt=""><span>Essa skill vai deixar seu Claude Code muito melhor (Karpathy)</span></a><a class="video-card" href="https://www.youtube.com/watch?v=dTzkBlmcQZo" target="_blank" rel="noopener"><img src="../../img/yt/dTzkBlmcQZo.jpg" loading="lazy" alt=""><span>Crie Reels/Shorts virais sem aparecer com Claude Code</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="agentes">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@MeticsMedia" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/canal-metics.png" loading="lazy" alt="">
@@ -209,7 +222,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=XNcKUSL1CTE" target="_blank" rel="noopener"><img src="../../img/yt/XNcKUSL1CTE.jpg" loading="lazy" alt=""><span>The Ultimate Beginner&#x27;s Guide to Hermes Agent</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@Denoise-AI" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/canal-deno.png" loading="lazy" alt="">
@@ -222,7 +235,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=JA4BJTvgM20" target="_blank" rel="noopener"><img src="../../img/yt/JA4BJTvgM20.jpg" loading="lazy" alt=""><span>MiniMax H3 tile sampler: 15s em 1080p com 16GB de VRAM (ComfyUI)</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@osantinello" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/canal-santinello.png" loading="lazy" alt="">
@@ -235,7 +248,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=3AClTToRt5U" target="_blank" rel="noopener"><img src="../../img/yt/3AClTToRt5U.jpg" loading="lazy" alt=""><span>NOVA IA gratis troca pessoas em fotos: Minimax H3 Character Swap no ComfyUI</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="agentes">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@LeonardoAmoyr" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/canal-leonardo-amoyr.png" loading="lazy" alt="">
@@ -248,7 +261,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=pQI742k8KnQ" target="_blank" rel="noopener"><img src="../../img/yt/pQI742k8KnQ.jpg" loading="lazy" alt=""><span>OpenBot + VPS: a maquina de gerar conteudo automatico</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@FutuTek/videos" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/v1zOJa95Bo4.jpg" loading="lazy" alt="">
@@ -261,7 +274,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=v1zOJa95Bo4" target="_blank" rel="noopener"><img src="../../img/yt/v1zOJa95Bo4.jpg" loading="lazy" alt=""><span>How to Use the LTX 2.5 All-In-One Workflow in ComfyUI</span></a><a class="video-card" href="https://www.youtube.com/watch?v=QJUoYEpeVYA" target="_blank" rel="noopener"><img src="../../img/yt/QJUoYEpeVYA.jpg" loading="lazy" alt=""><span>How to Make MiniMax H3 30% Faster Than LTX 2.3!</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@theAIsearch/videos" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/FMo9oN2EAvE.jpg" loading="lazy" alt="">
@@ -274,7 +287,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=FMo9oN2EAvE" target="_blank" rel="noopener"><img src="../../img/yt/FMo9oN2EAvE.jpg" loading="lazy" alt=""><span>Make AI videos with talking + pose + reference control. MultiTalk &amp; VACE tutorial</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@AxiomGraph" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/ZuwFysmTdJY.jpg" loading="lazy" alt="">
@@ -287,7 +300,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=ZuwFysmTdJY" target="_blank" rel="noopener"><img src="../../img/yt/ZuwFysmTdJY.jpg" loading="lazy" alt=""><span>Extend Existing Videos And Create Long Videos From Images | Wan 2.2 I2V A14B + WanGP Tutorial</span></a><a class="video-card" href="https://www.youtube.com/watch?v=FMo9oN2EAvE" target="_blank" rel="noopener"><img src="../../img/yt/FMo9oN2EAvE.jpg" loading="lazy" alt=""><span>Make AI videos with talking + pose + reference control. MultiTalk &amp; VACE tutorial</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@SECourses" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/HKX8_F1Er_w.jpg" loading="lazy" alt="">
@@ -300,7 +313,7 @@ text-decoration:none;color:var(--texto);transition:.15s}
   </div>
   <div class="videos"><a class="video-card" href="https://www.youtube.com/watch?v=HKX8_F1Er_w" target="_blank" rel="noopener"><img src="../../img/yt/HKX8_F1Er_w.jpg" loading="lazy" alt=""><span>Zero to Hero Stable Diffusion 3 Tutorial with Amazing SwarmUI SD Web UI that Utilizes ComfyUI</span></a><a class="video-card" href="https://www.youtube.com/watch?v=XFUZof6Skkw" target="_blank" rel="noopener"><img src="../../img/yt/XFUZof6Skkw.jpg" loading="lazy" alt=""><span>No GPU? Run Stable Diffusion 3 in SwarmUI on a Cloud GPU or a Free Kaggle Account (2024)</span></a><a class="video-card" href="https://www.youtube.com/watch?v=bupRePUOA18" target="_blank" rel="noopener"><img src="../../img/yt/bupRePUOA18.jpg" loading="lazy" alt=""><span>FLUX.1 vs Midjourney on the Same Prompt: Run FLUX Locally in SwarmUI From 6GB VRAM (2024)</span></a><a class="video-card" href="https://www.youtube.com/watch?v=-zOKhoO9a5s" target="_blank" rel="noopener"><img src="../../img/yt/-zOKhoO9a5s.jpg" loading="lazy" alt=""><span>Stable Diffusion 3.5 Large vs FLUX Dev: Which Makes Better Images? Compared on the Same Prompts</span></a></div>
 </div>
-<div class="canal">
+<div class="canal" data-grupo="video">
   <div class="canal-topo">
     <a href="https://www.youtube.com/@pixaroma" target="_blank" rel="noopener" class="canal-print">
       <img src="../../img/yt/Zko_s2LO9Wo.jpg" loading="lazy" alt="">
@@ -315,6 +328,28 @@ text-decoration:none;color:var(--texto);transition:.15s}
 </div>
 <footer>Canais · atualizado em 27/12/2026</footer>
 </div><script>
+
+let filtroCanalAtual = 'todos';
+function setFiltroCanal(btn){
+  filtroCanalAtual = btn.dataset.filtro || 'todos';
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  filtrarCanais();
+}
+function filtrarCanais(){
+  const termo = (document.getElementById('buscaCanais')?.value || '').toLowerCase().trim();
+  let vis = 0;
+  document.querySelectorAll('.canal').forEach(card => {
+    const okGrupo = filtroCanalAtual === 'todos' || card.dataset.grupo === filtroCanalAtual;
+    const okBusca = !termo || card.textContent.toLowerCase().includes(termo);
+    const mostra = okGrupo && okBusca;
+    card.style.display = mostra ? '' : 'none';
+    if (mostra) vis++;
+  });
+  const el = document.getElementById('contagemCanais');
+  if (el) el.textContent = vis + (vis === 1 ? ' canal' : ' canais');
+}
+
 function abaCanal(botao, id){
   const card = botao.closest('.canal');
   card.querySelectorAll('.aba-canal').forEach(function(b){ b.classList.remove('on'); });
