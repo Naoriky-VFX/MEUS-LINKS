@@ -34,6 +34,7 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
   - **IA · Geradores de Vídeo** (`ia/video`, 14 → 19 links): `heygen-com/hyperframes` (com tutorial EN), `HarisUmer/vedGen`, `shijue-aid/aid-studio`, `SDSmirnov/AI-Story-To-Movie` e `danielrosehill/AI-Video-Tools` (os 4 sem vídeo com imagem ilustrativa).
   - **IA · Geradores de Imagem & ComfyUI** (`ia/imagem-video`, 13 → 17 links): `lllyasviel/stable-diffusion-webui-forge` (PT-BR + EN), `city96/ComfyUI-GGUF` (PT-BR + EN), `Kosinkadink/ComfyUI-VideoHelperSuite` (EN) e `kijai/ComfyUI-KJNodes` (EN).
   - **IA · IA local (LLMs & Chat)** (`ia/local`, 22 → 23 links): `pinokiocomputer/pinokio` (com tutorial PT-BR).
+- **IA · ComfyUI & Custom Nodes (`ia/comfyui`, 9 links)** separado de `Geradores de Imagem` (9 links) e `Geradores de Vídeo` (20 links, +`OpenMontageInc/OpenMontage` com PT-BR + EN e +`deepbeepmeep/HunyuanVideoGP`).
 - Contadores conferidos (`conferir_contadores.py` = OK), menu lateral regenerado (`dashboard.mjs`) e rodapés atualizados para 27/12/2026.
 
 ---
