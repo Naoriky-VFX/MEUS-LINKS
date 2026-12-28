@@ -23,7 +23,7 @@ GRUPOS = {
     "servidores/index.html": ("Servidores de jogos online", True),
     "design/index.html": ("Tutos-Design-Produto-Padrõe-Code", True),
     "ia/index.html": ("IA", True),
-    "ports/index.html": ("Ports & mods de jogos", False),
+    "ports/index.html": ("Ports & mods de jogos", True),
     "software/index.html": ("Windows & software", False),
     "estudos/index.html": ("Estudos & livros", False),
 }

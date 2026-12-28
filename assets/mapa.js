@@ -2,12 +2,27 @@ window.MAPA = [
  {
   "nome": "Consoles",
   "href": "consoles/index.html",
-  "num": "30 links · 6 pastas",
+  "num": "32 links · 6 pastas",
   "itens": [
+   {
+    "nome": "PS5 · Jailbreak & Payloads",
+    "href": "consoles/playstation-5/index.html",
+    "num": "6 links"
+   },
+   {
+    "nome": "PS5 · Homebrews & Ferramentas",
+    "href": "consoles/ps5-homebrews/index.html",
+    "num": "3 links"
+   },
+   {
+    "nome": "Emuladores",
+    "href": "consoles/emuladores/index.html",
+    "num": "5 links"
+   },
    {
     "nome": "Nintendo Switch",
     "href": "consoles/switch/index.html",
-    "num": "15 links"
+    "num": "14 links"
    },
    {
     "nome": "Nintendo Switch 2",
@@ -15,24 +30,9 @@ window.MAPA = [
     "num": "1 link"
    },
    {
-    "nome": "PlayStation 4",
-    "href": "consoles/playstation-4/index.html",
-    "num": "1 link"
-   },
-   {
-    "nome": "PlayStation 5",
-    "href": "consoles/playstation-5/index.html",
-    "num": "11 links"
-   },
-   {
-    "nome": "PS Vita",
-    "href": "consoles/ps-vita/index.html",
-    "num": "1 link"
-   },
-   {
-    "nome": "Wii U / Cemu",
-    "href": "consoles/wii-u/index.html",
-    "num": "1 link"
+    "nome": "Outros Consoles & Portáteis",
+    "href": "consoles/outros/index.html",
+    "num": "3 links"
    }
   ]
  },
@@ -103,17 +103,17 @@ window.MAPA = [
  {
   "nome": "IA",
   "href": "ia/index.html",
-  "num": "209 links · 11 pastas",
+  "num": "209 links · 12 pastas",
   "itens": [
    {
     "nome": "Terminal / CLI",
     "href": "ia/terminal/index.html",
-    "num": "13 links"
+    "num": "16 links"
    },
    {
     "nome": "Agentes",
     "href": "ia/agentes/index.html",
-    "num": "29 links"
+    "num": "27 links"
    },
    {
     "nome": "Workspaces de agentes",
@@ -131,9 +131,14 @@ window.MAPA = [
     "num": "12 links"
    },
    {
-    "nome": "IA local",
+    "nome": "IA local · LLMs & Chat",
     "href": "ia/local/index.html",
-    "num": "46 links"
+    "num": "22 links"
+   },
+   {
+    "nome": "IA local · Imagem & Vídeo",
+    "href": "ia/imagem-video/index.html",
+    "num": "24 links"
    },
    {
     "nome": "Painel de APIs",
@@ -143,12 +148,12 @@ window.MAPA = [
    {
     "nome": "Voz & áudio",
     "href": "ia/voz/index.html",
-    "num": "38 links"
+    "num": "39 links"
    },
    {
     "nome": "Engenharia reversa",
     "href": "ia/reverse/index.html",
-    "num": "12 links"
+    "num": "13 links"
    },
    {
     "nome": "APIs de WhatsApp",
@@ -165,13 +170,24 @@ window.MAPA = [
  {
   "nome": "Ports & mods de jogos",
   "href": "ports/index.html",
-  "num": "26 links",
-  "itens": []
+  "num": "27 links · 2 pastas",
+  "itens": [
+   {
+    "nome": "Ports & Recompilações",
+    "href": "ports/recomp/index.html",
+    "num": "16 links"
+   },
+   {
+    "nome": "Builds, Mods & Ferramentas",
+    "href": "ports/mods/index.html",
+    "num": "11 links"
+   }
+  ]
  },
  {
   "nome": "Windows & software",
   "href": "software/index.html",
-  "num": "26 links",
+  "num": "23 links",
   "itens": []
  },
  {

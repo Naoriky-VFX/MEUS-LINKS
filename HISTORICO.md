@@ -23,6 +23,11 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
   - **FutuTek** (`youtube.com/@FutuTek/videos`), com os vídeos *How to Use the LTX 2.5 All-In-One Workflow in ComfyUI* (`v1zOJa95Bo4`) e *How to Make MiniMax H3 30% Faster Than LTX 2.3!* (`QJUoYEpeVYA`) e o link da pasta no Google Drive com os arquivos do tutorial.
   - **AI Search** (`youtube.com/@theAIsearch/videos`), com o vídeo *Make AI videos with talking + pose + reference control. MultiTalk & VACE tutorial* (`FMo9oN2EAvE`) + links extras `deepbeepmeep/WanGP` e `meigen-ai.github.io/multi-talk/`.
 - Ignorados: `Naoriky-VFX` (perfil próprio), `dinbtechit/vscode-theme` (já salvo) e `tcflying/Wan2GP` (fork duplicado com 2★ de `deepbeepmeep/WanGP`).
+- **Reorganização geral de categorias (351 links preservados, zero perda):**
+  - **Consoles** (`32 links · 6 pastas`): separado em `PS5 · Jailbreak & Payloads` (6), `PS5 · Homebrews & Ferramentas` (3), `Emuladores` (5 — `PS5_Mariachii`, `shadPS4`, `KytyPS5`, `cemu_graphic_packs`, `nxnative`), `Nintendo Switch` (14), `Nintendo Switch 2` (1) e `Outros Consoles & Portáteis` (3 — `pkgj`, `Fritchii`, `xboxburner`).
+  - **Ports & mods de jogos** (`27 links · 2 pastas`): dividido em `Ports & Recompilações` (16) e `Builds, Mods & Ferramentas` (11 — inclui `Optiscaler-Client` trazido de Software).
+  - **IA** (`206 links · 12 pastas`): `IA local` dividido em `IA local · LLMs & Chat` (22) e `IA local · Imagem & Vídeo` (24); `morluto/rea` movido para `IA · Engenharia reversa` e `Kc1t/fish-audio-voice-agents` movido para `IA · Voz & áudio`.
+  - **Windows & software** (`23 links`): limpo de itens de consoles/jogos.
 - Contadores conferidos (`conferir_contadores.py` = OK), menu lateral regenerado (`dashboard.mjs`) e rodapés atualizados para 27/12/2026.
 
 ---

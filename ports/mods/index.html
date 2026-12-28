@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Builds, Mods &amp; Ferramentas - Links</title><style>
+:root{--fundo:#0b0710;--card:#160f22;--card2:#1d1429;--borda:#3a2f4e;--texto:#f4f0ff;--suave:#9a8bb5;--roxo:#a855f7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1145 0,#0b0710 60%);
+color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 20px 64px}
+.wrap{max-width:1180px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;color:var(--suave)}
+.voltar{display:inline-block;margin-bottom:18px;color:var(--roxo);text-decoration:none;font-weight:700;font-size:.9rem}
+.voltar:hover{text-decoration:underline}
+.categorias{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:26px}
+.categoria{display:block;background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:20px;
+text-decoration:none;color:var(--texto);transition:.15s}
+.categoria:hover{border-color:var(--roxo);background:var(--card2)}
+.categoria h2{margin:0 0 6px;font-size:1.05rem}
+.categoria p{margin:0;color:var(--suave);font-size:.84rem}
+.categoria .num{margin-top:12px;font-size:.78rem;color:var(--roxo);font-weight:800}
+.destaque-area{margin-top:26px;padding-top:20px;border-top:1px dashed var(--borda);display:flex;flex-direction:column;gap:10px;max-width:300px}
+.destaque-rotulo{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+.categoria.destaque{border-color:var(--roxo);box-shadow:0 0 0 1px rgba(168,85,247,.45),0 0 22px rgba(168,85,247,.18)}
+.categoria.destaque:hover{background:#241534}
+.busca{width:100%;margin-top:18px;padding:13px 16px;border-radius:12px;border:1px solid var(--borda);
+background:#120c1c;color:var(--texto);font-size:.95rem}
+.busca:focus{outline:none;border-color:var(--roxo)}
+.contagem{margin-top:10px;font-size:.8rem;color:var(--suave)}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--card);border:1px solid var(--borda);
+border-radius:14px;overflow:hidden}
+th{text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);
+padding:12px 14px;background:#1a1126;border-bottom:1px solid var(--borda);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid #241a33;font-size:.88rem;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#1b1228}
+td a{color:var(--texto);text-decoration:none;font-family:ui-monospace,Consolas,monospace;font-weight:600}
+td a:hover{color:var(--roxo);text-decoration:underline}
+td.desc{color:#cfc3e6}
+td.pasta{color:#6b5d85;font-size:.72rem;font-family:ui-monospace,Consolas,monospace}
+td.thumb{width:180px}
+td.thumb img{width:160px;border-radius:8px;border:1px solid var(--borda);display:block;background:#0e0916}
+td.thumb a:hover img{border-color:var(--roxo)}
+td.video{width:170px}
+td.video img{width:150px;border-radius:8px;border:1px solid var(--borda);display:block}
+td.video a{text-decoration:none}
+td.video a:hover img{border-color:var(--roxo)}
+.titulo-video{display:block;margin-top:4px;font-size:.68rem;color:var(--suave);line-height:1.25;
+font-family:system-ui,sans-serif;font-weight:500}
+.sem-img{color:#4d4266;font-size:.72rem}
+footer{margin-top:40px;color:#5d5175;font-size:.76rem;text-align:center}
+@media (max-width:720px){ td.pasta{display:none} th.col-pasta{display:none} }
+</style><link rel="stylesheet" href="../../assets/dash.css?v=aether5">
+</head>
+<body><div class="wrap">
+<a class="voltar" href="../index.html">← Ports &amp; mods de jogos</a>
+<header><h1>Builds, Mods &amp; Ferramentas</h1><p>Diablo IV, Path of Exile 2, OptiScaler e frameworks de mods.</p></header>
+<input class="busca" placeholder="Procurar por nome, descrição ou pasta…" oninput="filtrar(this.value)">
+<div class="contagem" id="contagem">11 links</div>
+<table><thead><tr><th>Vídeo</th><th>Print</th><th>Projeto</th><th>O que faz</th><th class="col-pasta">Pasta de origem</th></tr></thead>
+<tbody id="corpo"><tr data-busca="d4lfteam/d4lf d4lf: filtro de loot automático para diablo iv. diablo 4 temporadas items,lojas e builds / filtro de loot"><td class="video"><a href="https://www.youtube.com/watch?v=14oIl6r5qBE" target="_blank" rel="noopener" title="Loot Filter Setup - Diablo 4"><img src="../../img/yt/14oIl6r5qBE.jpg" loading="lazy" alt=""><span class="titulo-video">Loot Filter Setup - Diablo 4</span></a></td><td class="thumb"><a href="https://github.com/d4lfteam/d4lf" target="_blank" rel="noopener"><img src="../../img/d4lfteam__d4lf.jpg" loading="lazy" alt=""></a></td><td><a href="https://github.com/d4lfteam/d4lf" target="_blank" rel="noopener">d4lfteam/d4lf</a></td><td class="desc">D4LF: filtro de loot automático para Diablo IV.</td><td class="pasta">DIABLO 4 TEMPORADAS ITEMS,LOJAS E BUILDS / FILTRO DE LOOT</td></tr><tr data-busca="holdmybeer-gg/d4builder monta builds de diablo iv com a matemática do jogo. programaçâo ia agent / githubs / variados"><td class="video"><a href="https://www.youtube.com/watch?v=VjE0F28gQHE" target="_blank" rel="noopener" title="D4 Builder Guide #6 · Paragon Boards (Attach, Rotate, Preview Check) |"><img src="../../img/yt/VjE0F28gQHE.jpg" loading="lazy" alt=""><span class="titulo-video">D4 Builder Guide #6 · Paragon Boards (Attach, Ro</span></a></td><td class="thumb"><a href="https://github.com/HoldMyBeer-gg/d4builder" target="_blank" rel="noopener"><img src="../../img/HoldMyBeer-gg__d4builder.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/HoldMyBeer-gg/d4builder" target="_blank" rel="noopener">HoldMyBeer-gg/d4builder</a></td><td class="desc">Monta builds de Diablo IV com a matemática do jogo.</td><td class="pasta">PROGRAMAÇÂO IA AGENT / GITHUBS / VARIADOS</td></tr><tr data-busca="praydog/re2-mod-framework framework de mods em primeira pessoa para resident evil 2/3. nintendo switch desbloqueio / github programas"><td class="video"><a href="https://www.youtube.com/watch?v=HI58z_HfM4I" target="_blank" rel="noopener" title="Instalando o REFramework no RESIDENT EVIL 2 Remake na STEAM"><img src="../../img/yt/HI58z_HfM4I.jpg" loading="lazy" alt=""><span class="titulo-video">Instalando o REFramework no RESIDENT EVIL 2 Rema</span></a></td><td class="thumb"><a href="https://github.com/praydog/RE2-Mod-Framework" target="_blank" rel="noopener"><img src="../../img/praydog__RE2-Mod-Framework.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/praydog/RE2-Mod-Framework" target="_blank" rel="noopener">praydog/RE2-Mod-Framework</a></td><td class="desc">Framework de mods em primeira pessoa para Resident Evil 2/3.</td><td class="pasta">NINTENDO SWITCH DESBLOQUEIO / GITHUB PROGRAMAS</td></tr><tr data-busca="lothrik/diablo4-build-calc calculadora de builds do diablo iv. curado — busca na internet"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/Lothrik/diablo4-build-calc" target="_blank" rel="noopener"><img src="../../img/print_Lothrik__diablo4__build__calc.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/Lothrik/diablo4-build-calc" target="_blank" rel="noopener">Lothrik/diablo4-build-calc</a></td><td class="desc">Calculadora de builds do Diablo IV.</td><td class="pasta">curado — busca na internet</td></tr><tr data-busca="darkdbx/diabloiv.helper assistente de combate e caixa de ferramentas para diablo iv. curado — busca na internet"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/DarkDBx/DiabloIV.Helper" target="_blank" rel="noopener"><img src="../../img/print_DarkDBx__DiabloIV__Helper.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/DarkDBx/DiabloIV.Helper" target="_blank" rel="noopener">DarkDBx/DiabloIV.Helper</a></td><td class="desc">Assistente de combate e caixa de ferramentas para Diablo IV.</td><td class="pasta">curado — busca na internet</td></tr><tr data-busca="agustinm28/optiscaler-client optiscaler: troca dlss/fsr/xess nos jogos (frame generation). dlss frame generation / github"><td class="video"><a href="https://www.youtube.com/watch?v=XP8TV5EWdFw" target="_blank" rel="noopener" title="OptiScaler Ficou FÁCIL: Instale e Configure em Minutos com o OptiScale"><img src="../../img/yt/XP8TV5EWdFw.jpg" loading="lazy" alt=""><span class="titulo-video">OptiScaler Ficou FÁCIL: Instale e Configure em M</span></a></td><td class="thumb"><a href="https://github.com/Agustinm28/Optiscaler-Client" target="_blank" rel="noopener"><img src="../../img/Agustinm28__Optiscaler-Client.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/Agustinm28/Optiscaler-Client" target="_blank" rel="noopener">Agustinm28/Optiscaler-Client</a></td><td class="desc">OptiScaler: troca DLSS/FSR/XeSS nos jogos (frame generation).</td><td class="pasta">DLSS FRAME GENERATION / GITHUB</td></tr><tr data-busca="diablotools/d4data extrai os dados do diablo iv (itens, skills, textos) direto dos arquivos do jogo. ports e mods de jogos"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/DiabloTools/d4data" target="_blank" rel="noopener"><img src="../../img/DiabloTools__d4data.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/DiabloTools/d4data" target="_blank" rel="noopener">DiabloTools/d4data</a></td><td class="desc">Extrai os dados do Diablo IV (itens, skills, textos) direto dos arquivos do jogo.</td><td class="pasta">Ports &amp; mods de jogos</td></tr><tr data-busca="diablotools/diablo4tools-releases releases das ferramentas do diablo iv: extrator e editor dos arquivos do jogo. ports e mods de jogos"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/DiabloTools/Diablo4Tools-Releases" target="_blank" rel="noopener"><img src="../../img/DiabloTools__Diablo4Tools-Releases.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/DiabloTools/Diablo4Tools-Releases" target="_blank" rel="noopener">DiabloTools/Diablo4Tools-Releases</a></td><td class="desc">Releases das ferramentas do Diablo IV: extrator e editor dos arquivos do jogo.</td><td class="pasta">Ports &amp; mods de jogos</td></tr><tr data-busca="chrix1848/bild-bruecke ponte temporária de imagens pra mandar prints ao d4guides.gg e ao raiddex.com (diablo iv). ports e mods de jogos"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/Chrix1848/bild-bruecke" target="_blank" rel="noopener"><img src="../../img/Chrix1848__bild-bruecke.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/Chrix1848/bild-bruecke" target="_blank" rel="noopener">Chrix1848/bild-bruecke</a></td><td class="desc">Ponte temporária de imagens pra mandar prints ao d4guides.gg e ao raiddex.com (Diablo IV).</td><td class="pasta">Ports &amp; mods de jogos</td></tr><tr data-busca="naoriky-vfx/horadrins-builds site dos horadrins: builds, guias e tutoriais do youtube de diablo iv (o nosso projeto). ports e mods de jogos"><td class="video"><span class="sem-img">sem vídeo</span></td><td class="thumb"><a href="https://github.com/Naoriky-VFX/horadrins-builds" target="_blank" rel="noopener"><img src="../../img/Naoriky-VFX__horadrins-builds.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/Naoriky-VFX/horadrins-builds" target="_blank" rel="noopener">Naoriky-VFX/horadrins-builds</a></td><td class="desc">Site dos Horadrins: builds, guias e tutoriais do YouTube de Diablo IV (o nosso projeto).</td><td class="pasta">Ports &amp; mods de jogos</td></tr><tr data-busca="pathofbuildingcommunity/pathofbuilding-poe2 2.4k★ · planejador offline de builds para path of exile 2 (árvore de passivas, gemas, itens e cálculo de dps). ports &amp; mods de jogos"><td class="video"><a href="https://www.youtube.com/watch?v=hOzFLY5hrHE" target="_blank" rel="noopener" title="Path of Building para Path of Exile 2 - Guia Completo (PoB PoE 2, Aprenda do Zero!)"><img src="../../img/yt/hOzFLY5hrHE.jpg" loading="lazy" alt=""><span class="titulo-video">Path of Building para Path of Exile 2 - Guia Com</span></a></td><td class="thumb"><a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener"><img src="../../img/PathOfBuildingCommunity__PathOfBuilding-PoE2.png" loading="lazy" alt=""></a></td><td><a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2" target="_blank" rel="noopener">PathOfBuildingCommunity/PathOfBuilding-PoE2</a></td><td class="desc">2.4k★ · planejador offline de builds para Path of Exile 2 (árvore de passivas, gemas, itens e cálculo de DPS).</td><td class="pasta">Ports &amp; mods de jogos</td></tr></tbody></table>
+<footer>Builds, Mods &amp; Ferramentas · links salvos em 27/12/2026</footer>
+</div>
+<script>
+function filtrar(termo) {
+  termo = (termo || '').toLowerCase().trim();
+  let visiveis = 0;
+  document.querySelectorAll('#corpo tr').forEach(tr => {
+    const mostra = !termo || tr.dataset.busca.includes(termo);
+    tr.style.display = mostra ? '' : 'none';
+    if (mostra) visiveis++;
+  });
+  document.getElementById('contagem').textContent =
+    visiveis + (visiveis === 1 ? ' link' : ' links');
+}
+</script>
+<script src="../../assets/mapa.js"></script>
+<script src="../../assets/dash.js?v=aether5" data-raiz="../../"></script>
+</body></html>
