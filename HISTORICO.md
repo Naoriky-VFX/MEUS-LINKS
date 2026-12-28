@@ -38,6 +38,7 @@ Diário do site de links (uma seção por dia). O "como fazer" está no `AGENTS.
   - **IA · Geradores de Imagem & ComfyUI** (`ia/imagem-video`, 13 → 17 links): `lllyasviel/stable-diffusion-webui-forge` (PT-BR + EN), `city96/ComfyUI-GGUF` (PT-BR + EN), `Kosinkadink/ComfyUI-VideoHelperSuite` (EN) e `kijai/ComfyUI-KJNodes` (EN).
   - **IA · IA local (LLMs & Chat)** (`ia/local`, 22 → 23 links): `pinokiocomputer/pinokio` (com tutorial PT-BR).
 - **IA · ComfyUI & Custom Nodes (`ia/comfyui`, 9 links)** separado de `Geradores de Imagem` (9 links) e `Geradores de Vídeo` (20 links, +`OpenMontageInc/OpenMontage` com PT-BR + EN e +`deepbeepmeep/HunyuanVideoGP`).
+- **+5 repos famosos de criação de anime em `IA · Geradores de Vídeo` (`ia/video`, 20 → 25 links):** `HBAI-Ltd/Toonflow-app` (25.4k★), `bilibili/Index-anisora` (2.6k★), `Doubiiu/ToonCrafter` (6.2k★, PT-BR + EN), `HVision-NKU/StoryDiffusion` (6.5k★, PT-BR + EN) e `KlingAIResearch/LivePortrait` (19.9k★, PT-BR + EN).
 - Contadores conferidos (`conferir_contadores.py` = OK), menu lateral regenerado (`dashboard.mjs`) e rodapés atualizados para 27/12/2026.
 
 ---

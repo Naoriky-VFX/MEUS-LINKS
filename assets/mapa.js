@@ -103,7 +103,7 @@ window.MAPA = [
  {
   "nome": "IA",
   "href": "ia/index.html",
-  "num": "224 links · 14 pastas",
+  "num": "229 links · 14 pastas",
   "itens": [
    {
     "nome": "Terminal / CLI",
@@ -138,7 +138,7 @@ window.MAPA = [
    {
     "nome": "Geradores de Vídeo",
     "href": "ia/video/index.html",
-    "num": "20 links"
+    "num": "25 links"
    },
    {
     "nome": "Geradores de Imagem",
@@ -207,4 +207,4 @@ window.MAPA = [
   "itens": []
  }
 ];
-window.MAPA_TOTAL = 367;
+window.MAPA_TOTAL = 372;
